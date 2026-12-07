@@ -56,8 +56,8 @@ img,video{display:block}
 
 /* ---------- 04 FLOW / WATCH FILM (스크롤 경로) ---------- */
 #flow{background:#000;color:#fff}
-#flow canvas.snow{position:absolute;inset:0;width:1920px;height:1756px;pointer-events:none;opacity:.55}
-.flow-svg{position:absolute;left:0;top:0;width:1920px;height:1756px;overflow:visible}
+#flow canvas.snow{position:absolute;inset:0;width:1920px;height:1856px;pointer-events:none;opacity:.55}
+.flow-svg{position:absolute;left:0;top:0;width:1920px;height:1856px;overflow:visible}
 .pt-label{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap;transition:opacity .8s ease,transform .8s var(--ease-out)}
 .pt-label .eyebrow{font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:3px;color:#7f8a99;text-transform:uppercase}
 .pt-label .big{font-family:Orbitron,sans-serif;font-weight:500;font-size:30px;letter-spacing:1px;margin-top:10px}
@@ -69,15 +69,15 @@ img,video{display:block}
 .step.right{transform:translate(34px,-50%)}
 .step.on{opacity:1}
 .step.left.on{transform:translate(calc(-100% - 40px),-50%)}.step.right.on{transform:translate(40px,-50%)}
-.film-card{left:1243px;top:410px;width:420px;height:260px;cursor:pointer;will-change:transform}
+.film-card{left:1243px;top:520px;width:420px;height:260px;cursor:pointer;will-change:transform}
 .film-card .card{position:absolute;inset:0;width:420px;height:260px}
 .film-card .clip{position:absolute;left:15px;top:15px;width:390px;height:231px;overflow:hidden;opacity:0;transition:opacity .6s ease}
 .film-card .thumb{width:390px;height:231px;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease-out)}
 .film-card:hover .clip,.film-card:focus-visible .clip{opacity:1}
 .film-card:hover .thumb{transform:scale(1)}
-.film-card .watch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;font-size:30px;font-weight:500;color:#fff;background:rgba(0,0,0,.18);text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.film-card .watch i{font-style:normal;font-size:22px;transition:transform .5s var(--ease-out)}
-.film-card:hover .watch i{transform:translateX(6px)}
+.film-card .watch{position:absolute;left:129px;top:116px;transform:translateY(-50%);font-size:24px;font-weight:500;letter-spacing:-.3px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.film-card .arrow{position:absolute;left:253px;top:131px;transform:translateY(-50%);font-style:normal;font-size:16px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3);transition:transform .5s var(--ease-out)}
+.film-card:hover .arrow{transform:translate(5px,-50%)}
 .film-cap{position:absolute;left:0;top:278px;width:420px}
 .film-cap .t{font-family:Orbitron,sans-serif;font-size:16px;letter-spacing:1px}
 .film-cap .ko{font-size:15px;color:#9aa3ae;margin-top:6px}
@@ -168,23 +168,21 @@ img,video{display:block}
 </section>
 
 <!-- 04 FLOW + WATCH FILM : 세번째 영상(스크롤 경로) 인터랙션 -->
-<section id="flow" class="frame" data-w="1920" data-h="1756">
-  <div class="stage" style="height:1756px">
-    <canvas class="snow" width="1920" height="1756"></canvas>
-    <svg class="flow-svg" viewBox="0 0 1920 1756">
+<section id="flow" class="frame" data-w="1920" data-h="1856">
+  <div class="stage" style="height:1856px">
+    <canvas class="snow" width="1920" height="1856"></canvas>
+    <svg class="flow-svg" viewBox="0 0 1920 1856">
       <defs>
         <radialGradient id="glow"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient>
       </defs>
-      <!-- 북극 (시작) : 극좌표 그리드 -->
-      <g id="polar" transform="translate(960 190)" fill="none" stroke="rgba(255,255,255,.22)">
-        <circle r="120"/><circle r="84" stroke-dasharray="2 6"/><circle r="48"/><circle r="14" fill="rgba(191,230,255,.25)" stroke="#bfe6ff"/>
-        <path d="M-120 0H120M0-120V120M-85-85L85 85M85-85L-85 85" stroke-dasharray="1 7"/>
-      </g>
-      <path id="trackBg" d="M960 330 C 840 520, 1100 720, 960 900 S 840 1280, 960 1470" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
-      <path id="track" d="M960 330 C 840 520, 1100 720, 960 900 S 840 1280, 960 1470" fill="none" stroke="#9fd3ff" stroke-width="2"/>
+      <!-- 시작점 (ARCTIC CIRCLE 아래) -->
+      <circle cx="960" cy="300" r="5" fill="#9fd3ff"/>
+      <circle cx="960" cy="300" r="12" fill="none" stroke="rgba(159,211,255,.45)"/>
+      <path id="trackBg" d="M960 300 C 840 530, 1100 750, 960 950 S 840 1350, 960 1560" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
+      <path id="track" d="M960 300 C 840 530, 1100 750, 960 950 S 840 1350, 960 1560" fill="none" stroke="#9fd3ff" stroke-width="2"/>
       <g id="nodes"></g>
       <!-- 스마트 홈 (도착) -->
-      <g id="home" transform="translate(960 1470)">
+      <g id="home" transform="translate(960 1560)">
         <circle r="46" fill="none" stroke="rgba(255,255,255,.2)"/>
         <circle id="homeRing" r="46" fill="none" stroke="#9fd3ff" stroke-width="2" stroke-dasharray="289" stroke-dashoffset="289"/>
         <path d="M-16 4 L0 -12 L16 4 V18 H-16 Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
@@ -193,11 +191,12 @@ img,video{display:block}
       <circle id="dot" r="7" fill="#e6f6ff"/>
     </svg>
 
-    <div class="pt-label" style="left:960px;top:20px;opacity:1"><div class="eyebrow">Extreme Environment</div></div>
-    <div class="pt-label" id="startLabel" style="left:1150px;top:150px;transform:none;text-align:left">
-      <div class="big">ARCTIC CIRCLE</div><div class="ko">북극의 극한 환경</div>
+    <div class="pt-label" id="startLabel" style="left:960px;top:150px">
+      <div class="eyebrow">Extreme Environment</div>
+      <div class="big">ARCTIC CIRCLE</div>
+      <div class="ko">북극의 극한 환경</div>
     </div>
-    <div class="pt-label" id="endLabel" style="left:960px;top:1540px;opacity:.25">
+    <div class="pt-label" id="endLabel" style="left:960px;top:1630px;opacity:.25">
       <div class="eyebrow">Adaptive Living</div>
       <div class="big">POLAmorph SMART HOME</div>
       <div class="ko">환경 변화에 대응하는 주거 공간</div>
@@ -208,7 +207,8 @@ img,video{display:block}
     <div class="abs film-card" id="filmCard" role="button" tabindex="0" aria-label="Watch Film">
       <img class="card" src="assets/film_card.png" width="420" height="260" alt="Watch Film">
       <div class="clip"><video class="thumb" src="assets/film.mp4" poster="assets/film_poster.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="watch">Watch Film <i>▶</i></div></div>
+        <div class="watch">Watch Film</div></div>
+      <i class="arrow">▶</i>
       <div class="film-cap"><div class="t">Living in Extreme Climate</div><div class="ko">극한의 환경 속 일상</div></div>
     </div>
   </div>
@@ -329,7 +329,7 @@ STEPS.forEach(s => {
 
 // 눈 파티클
 const cv = $('#flow canvas.snow'), cx = cv.getContext('2d');
-const flakes = Array.from({ length: 140 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1756, r: Math.random() * 1.6 + .3, s: Math.random() * .6 + .2, w: Math.random() * 2 + 1 }));
+const flakes = Array.from({ length: 140 }, () => ({ x: Math.random() * 1920, y: Math.random() * 1856, r: Math.random() * 1.6 + .3, s: Math.random() * .6 + .2, w: Math.random() * 2 + 1 }));
 let flowVisible = false;
 
 // 카드 따라오기 (sticky 느낌, 부드럽게)
@@ -339,11 +339,11 @@ let fcY = 0, fcT = 0, prog = 0, progT = 0;
 function updateFlow() {
   const r = flow.getBoundingClientRect(), k = r.width / 1920, vh = window.innerHeight;
   // 화면 중앙이 경로의 어디쯤인지 → 진행도
-  const y0 = r.top + 330 * k, y1 = r.top + 1470 * k;
+  const y0 = r.top + 300 * k, y1 = r.top + 1560 * k;
   progT = clamp((vh * 0.55 - y0) / (y1 - y0), 0, 1);
   // 카드 목표 위치 (화면 상단 + 여백 을 스테이지 좌표로)
   const viewTop = -r.top / k;
-  fcT = clamp(viewTop + vh * .32 / k - 410, 0, 1756 - 400 - 410);
+  fcT = clamp(viewTop + vh * .32 / k - 520, 0, 1856 - 400 - 520);
 }
 
 /* ---------- 09 WINDOW 패럴럭스 ---------- */
@@ -453,9 +453,9 @@ function loop() {
   $('#endLabel').style.opacity = .25 + end * .75;
   filmCard.style.transform = `translateY(${fcY}px)`;
   if (flowVisible) {
-    cx.clearRect(0, 0, 1920, 1756); cx.fillStyle = '#fff';
+    cx.clearRect(0, 0, 1920, 1856); cx.fillStyle = '#fff';
     const t = performance.now() / 1000;
-    flakes.forEach(f => { f.y += f.s; f.x += Math.sin(t + f.w) * .3 + .25; if (f.y > 1756) { f.y = -5; f.x = Math.random() * 1920; } if (f.x > 1920) f.x = 0;
+    flakes.forEach(f => { f.y += f.s; f.x += Math.sin(t + f.w) * .3 + .25; if (f.y > 1856) { f.y = -5; f.x = Math.random() * 1920; } if (f.x > 1920) f.x = 0;
       cx.globalAlpha = .3 + f.r / 3; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); });
   }
   renderHA();
