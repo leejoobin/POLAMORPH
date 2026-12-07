@@ -69,8 +69,6 @@ img,video{display:block}
 .step.right{transform:translate(34px,-50%)}
 .step.on{opacity:1}
 .step.left.on{transform:translate(calc(-100% - 40px),-50%)}.step.right.on{transform:translate(40px,-50%)}
-.data-card{left:120px;top:272px;width:573px;height:536px;will-change:transform}
-.data-card img{width:573px;height:536px}
 .film-card{left:1243px;top:410px;width:420px;height:260px;cursor:pointer;will-change:transform}
 .film-card .card{position:absolute;inset:0;width:420px;height:260px}
 .film-card .clip{position:absolute;left:15px;top:15px;width:390px;height:231px;overflow:hidden;opacity:0;transition:opacity .6s ease}
@@ -193,8 +191,6 @@ img,video{display:block}
 
     <div id="steps"></div>
 
-    <div class="abs data-card" id="dataCard"><img src="assets/map_card.png" width="573" height="536" alt="외부 기온 −32°C, 풍속 24 m/s, 체감 온도 −50°C"></div>
-
     <div class="abs film-card" id="filmCard" role="button" tabindex="0" aria-label="Watch Film">
       <img class="card" src="assets/film_card.png" width="420" height="260" alt="Watch Film">
       <div class="clip"><video class="thumb" src="assets/film.mp4" poster="assets/film_poster.jpg" muted loop playsinline preload="metadata"></video>
@@ -311,8 +307,8 @@ const flakes = Array.from({ length: 140 }, () => ({ x: Math.random() * 1920, y: 
 let flowVisible = false;
 
 // 카드 따라오기 (sticky 느낌, 부드럽게)
-const dataCard = $('#dataCard'), filmCard = $('#filmCard');
-let dcY = 0, fcY = 0, dcT = 0, fcT = 0, prog = 0, progT = 0;
+const filmCard = $('#filmCard');
+let fcY = 0, fcT = 0, prog = 0, progT = 0;
 
 function updateFlow() {
   const r = flow.getBoundingClientRect(), k = r.width / 1920, vh = window.innerHeight;
@@ -321,7 +317,6 @@ function updateFlow() {
   progT = clamp((vh * 0.55 - y0) / (y1 - y0), 0, 1);
   // 카드 목표 위치 (화면 상단 + 여백 을 스테이지 좌표로)
   const viewTop = -r.top / k;
-  dcT = clamp(viewTop + vh * .15 / k - 272, 0, 1756 - 536 - 140 - 272);
   fcT = clamp(viewTop + vh * .32 / k - 410, 0, 1756 - 400 - 410);
 }
 
@@ -420,7 +415,7 @@ function onScroll() {
 }
 function loop() {
   // 진행선/카드 부드럽게 따라오기
-  prog = lerp(prog, progT, .12); dcY = lerp(dcY, dcT, .08); fcY = lerp(fcY, fcT, .06);
+  prog = lerp(prog, progT, .12); fcY = lerp(fcY, fcT, .06);
   track.style.strokeDashoffset = L * (1 - prog);
   const p = track.getPointAtLength(L * prog);
   dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
@@ -430,7 +425,6 @@ function loop() {
   const end = clamp((prog - .9) / .1, 0, 1);
   homeRing.setAttribute('stroke-dashoffset', 289 * (1 - end));
   $('#endLabel').style.opacity = .25 + end * .75;
-  dataCard.style.transform = `translateY(${dcY}px)`;
   filmCard.style.transform = `translateY(${fcY}px)`;
   if (flowVisible) {
     cx.clearRect(0, 0, 1920, 1756); cx.fillStyle = '#fff';
