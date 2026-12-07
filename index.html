@@ -514,8 +514,8 @@ function initTypo(box) {
       const seq = [s.cur || SP, ...mids, next || SP];
       s.reel.style.transition = 'none'; s.reel.style.transform = 'translateY(0)';
       s.reel.innerHTML = seq.map(c => `<span>${c}</span>`).join('');
-      const delay = (s.r * 4 + s.i) * 38 + (order++ % 2) * 6;
-      const dur = 520 + steps * 70;
+      const delay = (s.r * 4 + s.i) * 20 + (order++ % 2) * 4;
+      const dur = 380 + steps * 45;
       s.reel.offsetHeight;
       s.reel.style.transition = `transform ${dur}ms cubic-bezier(.2,.75,.25,1.08) ${delay}ms`;
       s.reel.style.transform = `translateY(${-(seq.length - 1) * 90}px)`;
@@ -527,9 +527,9 @@ function initTypo(box) {
     });
     toB = !toB;
   }
-  function loopTypo() { roll(); timer = setTimeout(loopTypo, 4300); }
+  function loopTypo() { roll(); timer = setTimeout(loopTypo, 2300); }
   new IntersectionObserver(e => {
-    if (e[0].isIntersecting && !running) { running = true; timer = setTimeout(loopTypo, 1400); }
+    if (e[0].isIntersecting && !running) { running = true; timer = setTimeout(loopTypo, 700); }
     else if (!e[0].isIntersecting && running) { running = false; clearTimeout(timer); }
   }, { threshold: .35 }).observe(sec);
 }
