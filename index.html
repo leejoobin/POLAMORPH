@@ -109,10 +109,11 @@ img,video{display:block}
 #appliance{position:relative;background:#fff}
 #appliance .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 #appliance .stage{left:50%}
-.ha-title{left:40px;top:126px;font-size:66px;line-height:1.51;letter-spacing:-1.98px;color:#000;white-space:nowrap}
+.ha-title{position:absolute;left:0;top:0;z-index:20;transform-origin:0 0;font-size:66px;line-height:1.51;letter-spacing:-1.98px;color:#000;white-space:nowrap}
 .ha-left,.ha-right{font-size:24px;line-height:1.51;letter-spacing:-.4px;color:#303030;transition:opacity .5s ease,transform .5s var(--ease-out)}
-.ha-left{left:233px;top:882px}
-.ha-right{left:1590px;top:867px;width:260px;font-size:24px;line-height:1.4}
+.ha-lw{transform:translate(-100%,-50%);text-align:right;white-space:nowrap}
+.ha-rw{transform:translateY(-50%);text-align:left;white-space:nowrap}
+.ha-right{font-size:24px;line-height:1.4}
 .swap-out{opacity:0;transform:translateY(-10px)}
 .ha-left,.ha-right{transition:opacity .3s ease,transform .3s var(--ease-out)}
 .screen{position:absolute;overflow:hidden;cursor:pointer;will-change:left,top,width,height;transition:filter .4s ease}
@@ -237,10 +238,10 @@ img,video{display:block}
 <!-- 10 HOME APPLIANCE : 스크롤/선택 시 화면 확대 -->
 <section id="appliance">
   <div class="sticky">
+    <div class="ha-title" id="haTitle">Home Appliance</div>
     <div class="stage" id="haStage" style="height:1799px">
-      <div class="abs ha-title">Home Appliance</div>
-      <div class="abs ha-left" id="haLeft">WALL OS</div>
-      <div class="abs ha-right" id="haRight">TEMPERATURE<br>CONTROL</div>
+      <div class="abs ha-lw" id="haLW"><div class="ha-left" id="haLeft">WALL OS</div></div>
+      <div class="abs ha-rw" id="haRW"><div class="ha-right" id="haRight">TEMPERATURE<br>CONTROL</div></div>
       <div id="screens"></div>
       <div class="abs dots" id="haDots"></div>
     </div>
@@ -282,7 +283,11 @@ function fit() {
   const st = $('#haStage');
   st.style.transform = `translateX(-50%) scale(${k})`;
   st.style.transformOrigin = '50% 0';
-  st.style.top = ((vh - 1799 * k) / 2) + 'px';
+  const stTop = (vh - 1799 * k) / 2, kw = vw / 1920;
+  st.style.top = stTop + 'px';
+  // 제목은 다른 섹션과 같은 기준(화면 폭)으로 왼쪽 여백·크기 맞춤
+  const tt = $('#haTitle');
+  tt.style.transform = `translate(${40 * kw}px, ${Math.max(16 * kw, Math.min(stTop + 126 * k, stTop + 285 * k - 100 * kw - 8))}px) scale(${kw})`;
   $('#appliance').style.height = (vh * (1 + (HA.length - 1) * 0.8)) + 'px';
 }
 
@@ -397,6 +402,7 @@ function setLabels(a) {
 function renderHA(first) {
   haP = first ? haT : lerp(haP, haT, .14);
   if (Math.abs(haP - haT) < .0005) haP = haT;
+  let near = null;
   HA.forEach((h, i) => {
     const o = i - haP, [l, t, w, hh, op] = slotAt(o);
     // 화면 비율을 지켜 슬롯 안에 맞춤 (세로 모바일 화면도 잘리지 않게)
@@ -406,7 +412,13 @@ function renderHA(first) {
     st.width = W + 'px'; st.height = H + 'px'; st.opacity = op;
     st.zIndex = 10 - Math.round(Math.abs(o));
     st.pointerEvents = op < .5 ? 'none' : 'auto';
+    const bx = { x: l + (w - W) / 2, y: t + (hh - H) / 2, w: W, h: H, d: Math.abs(o) };
+    if (!near || bx.d < near.d) near = bx;
   });
+  // 양옆 라벨: 가운데 큰 화면 가장자리에서 같은 간격(85px)으로
+  const LW = $('#haLW').style, RW = $('#haRW').style, cy = near.y + near.h / 2;
+  LW.left = (near.x - 85) + 'px'; LW.top = cy + 'px';
+  RW.left = (near.x + near.w + 85) + 'px'; RW.top = cy + 'px';
   const a = Math.round(haP);
   if (a !== haActive) {
     if (haActive >= 0) setLabels(a); else { $('#haLeft').textContent = HA[a].left; $('#haRight').innerHTML = HA[a].right; }
