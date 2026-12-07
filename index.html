@@ -92,6 +92,20 @@ img,video{display:block}
 #film .cap .t{font-family:Orbitron,sans-serif;font-size:20px;letter-spacing:1px}
 #film .cap .ko{font-size:15px;color:#c9d0d8;margin-top:6px}
 
+/* 서체 소개 : 코인/스코어처럼 한 글자씩 굴러가며 바뀜 */
+.typo{background:#fff}
+.typo-bg{position:absolute;left:0;top:0;width:1920px;height:992px}
+.typo-cover{background:#fff;opacity:0}
+.typo.live .typo-cover{opacity:1}
+.typo-live{left:950px;top:117px;color:#000;white-space:nowrap;opacity:0}
+.typo.live .typo-live{opacity:1}
+.typo-live.pre{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:600;font-size:62px;letter-spacing:-2px}
+.typo-live.orb{font-family:Orbitron,sans-serif;font-weight:700;font-size:62px;letter-spacing:0}
+.typo-live .ln{display:block;height:90px;line-height:90px}
+.slot{display:inline-block;vertical-align:top;height:90px;overflow:hidden;transition:width .55s var(--ease)}
+.reel{display:flex;flex-direction:column;will-change:transform}
+.reel span{display:block;height:90px;line-height:90px;text-align:center}
+
 /* 창문 목업 패럴럭스 */
 #window{overflow:hidden}
 #window img{width:100%;height:auto;transform:scale(1.12);will-change:transform}
@@ -209,8 +223,20 @@ img,video{display:block}
 <!-- 05~07 DESIGN SYSTEM : 인터랙션 없음 -->
 <section class="static"><img src="assets/keyword.jpg" width="1920" height="571" alt="Design keyword" data-ph="keyword"></section>
 <section class="static"><img src="assets/color.jpg" width="1920" height="1757" alt="Color" data-ph="color"></section>
-<section class="static"><img src="assets/typography.jpg" width="1920" height="992" alt="Typography Pretendard" data-ph="typography"></section>
-<section class="static"><img src="assets/typography2.jpg" width="1920" height="992" alt="Typography Orbitron" data-ph="typography2"></section>
+<section class="frame typo" data-w="1920" data-h="992">
+  <div class="stage" style="height:992px">
+    <img class="typo-bg" src="assets/typography.jpg" width="1920" height="992" alt="Typography Pretendard">
+    <div class="abs typo-cover" style="left:930px;top:100px;width:960px;height:480px"></div>
+    <div class="abs typo-live pre" data-a="가나다라마바사아자차카타파하|ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ|ㅏㅑㅓㅕㅗㅛㅜㅠㅢ|0123456789|1@#$%^*?" data-b="극한의 홈|어플라이언스|디자인" data-pool="가나다라마바사아자차카타파하극한홈어플디자인0123456789"></div>
+  </div>
+</section>
+<section class="frame typo" data-w="1920" data-h="992">
+  <div class="stage" style="height:992px">
+    <img class="typo-bg" src="assets/typography2.jpg" width="1920" height="992" alt="Typography Orbitron">
+    <div class="abs typo-cover" style="left:930px;top:100px;width:960px;height:400px"></div>
+    <div class="abs typo-live orb" data-a="ABCDEFGHIJKLMN|OPQRSTUVWXYZ|0123456789|1@#$%^*?" data-b="EXTREME HOME|APPLIANCE|DESIGN" data-pool="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"></div>
+  </div>
+</section>
 
 <!-- 08 PERSONA / 09 WINDOW : 가벼운 등장·패럴럭스 -->
 <section class="static"><img class="reveal" src="assets/persona.jpg" width="1920" height="3426" alt="Persona" data-ph="persona"></section>
@@ -448,6 +474,67 @@ filmCard.addEventListener('mouseleave', () => thumbVid.pause());
 filmCard.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFilm(); } });
 $('.close', film).addEventListener('click', closeFilm);
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeFilm(); });
+
+/* ---------- 서체 소개 : 코인/점수판 롤링 ---------- */
+const SP = ' ';
+function initTypo(box) {
+  const sec = box.closest('.typo');
+  const A = box.dataset.a.split('|'), B = box.dataset.b.split('|'), pool = [...box.dataset.pool];
+  const rows = Math.max(A.length, B.length);
+  // 글자 폭 측정
+  const meas = document.createElement('span'); meas.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre';
+  box.appendChild(meas);
+  let wCache = {}; const W = c => { if (c === '') return 0; if (!wCache[c]) { meas.textContent = c; const w = meas.getBoundingClientRect().width / stageScale(box); if (w > 0) wCache[c] = w; return w; } return wCache[c]; };
+  const slots = [];
+  for (let r = 0; r < rows; r++) {
+    const ln = document.createElement('span'); ln.className = 'ln'; box.appendChild(ln);
+    const a = [...(A[r] || '')].map(c => c === ' ' ? SP : c), b = [...(B[r] || '')].map(c => c === ' ' ? SP : c);
+    const n = Math.max(a.length, b.length);
+    for (let i = 0; i < n; i++) {
+      const sl = document.createElement('span'); sl.className = 'slot';
+      const reel = document.createElement('span'); reel.className = 'reel'; sl.appendChild(reel); ln.appendChild(sl);
+      slots.push({ sl, reel, a: a[i] || '', b: b[i] || '', r, i, cur: a[i] || '' });
+    }
+  }
+  box.appendChild(meas);
+  slots.forEach(s => { s.reel.innerHTML = `<span>${s.cur || SP}</span>`; s.sl.style.width = W(s.cur) + 'px'; });
+  // 웹폰트가 늦게 로드되면 폭 다시 계산
+  const remeasure = () => { wCache = {}; slots.forEach(s => { s.sl.style.transitionDelay = '0ms'; s.sl.style.width = W(s.cur) + 'px'; }); };
+  if (document.fonts) document.fonts.addEventListener('loadingdone', remeasure);
+  window.addEventListener('resize', remeasure);
+  sec.classList.add('live');
+  let toB = true, timer = null, running = false;
+  function roll() {
+    let order = 0;
+    slots.forEach(s => {
+      const next = toB ? s.b : s.a;
+      if (next === s.cur) return;
+      const steps = 3 + Math.floor(Math.random() * 3);              // 코인처럼 몇 칸 굴러간 뒤 멈춤
+      const mids = Array.from({ length: steps }, () => pool[Math.floor(Math.random() * pool.length)]);
+      const seq = [s.cur || SP, ...mids, next || SP];
+      s.reel.style.transition = 'none'; s.reel.style.transform = 'translateY(0)';
+      s.reel.innerHTML = seq.map(c => `<span>${c}</span>`).join('');
+      const delay = (s.r * 4 + s.i) * 38 + (order++ % 2) * 6;
+      const dur = 520 + steps * 70;
+      s.reel.offsetHeight;
+      s.reel.style.transition = `transform ${dur}ms cubic-bezier(.2,.75,.25,1.08) ${delay}ms`;
+      s.reel.style.transform = `translateY(${-(seq.length - 1) * 90}px)`;
+      s.sl.style.transitionDelay = (delay + dur * .35) + 'ms';
+      s.sl.style.width = W(next) + 'px';
+      s.cur = next;
+      clearTimeout(s.t);
+      s.t = setTimeout(() => { s.reel.style.transition = 'none'; s.reel.style.transform = 'translateY(0)'; s.reel.innerHTML = `<span>${s.cur || SP}</span>`; }, delay + dur + 60);
+    });
+    toB = !toB;
+  }
+  function loopTypo() { roll(); timer = setTimeout(loopTypo, 4300); }
+  new IntersectionObserver(e => {
+    if (e[0].isIntersecting && !running) { running = true; timer = setTimeout(loopTypo, 1400); }
+    else if (!e[0].isIntersecting && running) { running = false; clearTimeout(timer); }
+  }, { threshold: .35 }).observe(sec);
+}
+function stageScale(el) { const st = el.closest('.stage'); return st.getBoundingClientRect().width / 1920 || 1; }
+window.addEventListener('load', () => requestAnimationFrame(() => $$('.typo-live').forEach(initTypo)));
 
 /* ---------- 등장 ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
