@@ -19,7 +19,7 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color
 img,video{display:block}
 
 /* ---------- 1920 디자인 좌표를 그대로 쓰는 스테이지 (JS가 scale) ---------- */
-.frame{position:relative;overflow:hidden;width:100%}
+.frame{position:relative;overflow:hidden;overflow:clip;width:100%}
 .stage{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
 .abs{position:absolute}
 
@@ -108,23 +108,24 @@ img,video{display:block}
 /* ---------- 10 HOME APPLIANCE (화면 설명: 큰 화면 + 썸네일 바) ---------- */
 #appliance{background:#fff}
 .ap-title{left:40px;top:126px;font-size:66px;line-height:1.51;letter-spacing:-1.98px;color:#000;white-space:nowrap}
-.ap-part{left:0;top:394px;width:1920px;text-align:center;font-size:21px;font-weight:500;letter-spacing:-.4px;color:#2b2b2b}
-.ap-big{position:absolute;left:0;top:467px;width:1920px;height:846px}
-.ap-big img{position:absolute;left:50%;top:0;height:846px;transform:translateX(-50%) scale(.985);opacity:0;transition:opacity .6s ease,transform .9s var(--ease-out)}
+.ap-part{left:0;top:363px;width:1920px;text-align:center;font-size:21px;font-weight:500;letter-spacing:-.4px;color:#2b2b2b}
+.ap-big{position:absolute;left:0;top:445px;width:1920px;height:739px}
+.ap-big img{position:absolute;left:50%;top:0;height:739px;transform:translateX(-50%) scale(.985);opacity:0;transition:opacity .6s ease,transform .9s var(--ease-out)}
 .ap-big img.on{opacity:1;transform:translateX(-50%) scale(1)}
-.ap-big img.phone{border-radius:44px}
-.ap-cap{left:0;top:1358px;width:1920px;text-align:center}
+.ap-big img.phone{border-radius:40px}
+.ap-cap{left:0;top:1228px;width:1920px;text-align:center}
 .ap-cap .t{font-size:26px;font-weight:500;letter-spacing:-.5px;color:#222}
 .ap-cap .d{font-size:24px;letter-spacing:-.5px;color:#3c3c3c;margin-top:8px}
 .ap-part,.ap-cap{transition:opacity .35s ease,transform .45s var(--ease-out)}
 .ap-fade{opacity:0;transform:translateY(8px)}
-.ap-strip{left:0;top:1510px;width:1920px;height:180px;display:flex;justify-content:center;align-items:flex-end;gap:14px}
-.ap-th{height:120px;aspect-ratio:var(--ar);flex:none;cursor:pointer;opacity:.4;filter:saturate(.7);transition:height .55s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .55s ease}
+.ap-strip{left:0;top:1290px;width:1920px;height:300px;overflow:hidden;overflow:clip}
+.ap-track{position:absolute;left:0;bottom:60px;display:flex;align-items:flex-end;gap:15px;transition:transform .7s var(--ease)}
+.ap-th{height:147px;aspect-ratio:var(--ar);flex:none;cursor:pointer;opacity:.4;filter:saturate(.7);transition:height .55s var(--ease),opacity .45s ease,filter .45s ease,box-shadow .55s ease}
 .ap-th img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .ap-th.phone img{border-radius:10px}
-.ap-th.phone.on{height:176px}
-.ap-th.on{height:150px;opacity:1;filter:none;box-shadow:0 18px 40px rgba(31,50,92,.22)}
-.ap-dots{left:0;top:1740px;width:1920px;display:flex;justify-content:center;gap:16px}
+.ap-th.on{height:173px;opacity:1;filter:none;box-shadow:0 18px 40px rgba(31,50,92,.22)}
+.ap-th.phone.on{height:236px}
+.ap-dots{left:0;top:1619px;width:1920px;display:flex;justify-content:center;gap:16px}
 .ap-dots button{width:15px;height:15px;border-radius:50%;border:0;padding:0;background:#e3e3e5;cursor:pointer;transition:background .4s}
 .ap-dots button.near{background:#a3a3a3}.ap-dots button.far{background:#cfcfd2}.ap-dots button.on{background:#000}
 
@@ -323,13 +324,13 @@ img,video{display:block}
 <section class="static" id="window"><img src="assets/window.jpg" width="1919" height="1083" alt="Climate Glass" data-ph="window"></section>
 
 <!-- 10 HOME APPLIANCE : 썸네일에 마우스를 올리면 큰 화면 · 설명이 바뀜 -->
-<section id="appliance" class="frame" data-w="1920" data-h="1830">
-  <div class="stage" style="height:1830px">
+<section id="appliance" class="frame" data-w="1920" data-h="1800">
+  <div class="stage" style="height:1800px">
     <div class="abs ap-title">Home Appliance</div>
     <div class="abs ap-part" id="apPart">WALL OS — 통합 월패드</div>
     <div class="ap-big" id="apBig"></div>
     <div class="abs ap-cap" id="apCap"><div class="t"></div><div class="d"></div></div>
-    <div class="abs ap-strip" id="apStrip"></div>
+    <div class="abs ap-strip"><div class="ap-track" id="apStrip"></div></div>
     <div class="abs ap-dots" id="apDots"></div>
   </div>
 </section>
@@ -577,6 +578,7 @@ function setAp(i, instant) {
     const dd = Math.abs(j - i);
     x.dot.className = dd === 0 ? 'on' : dd === 1 ? 'near' : dd === 2 ? 'far' : '';
   });
+  apShift(i);
   const write = () => {
     apPart.textContent = it.p;
     $('.t', apCap).textContent = it.t; $('.d', apCap).textContent = it.d;
@@ -586,6 +588,14 @@ function setAp(i, instant) {
   apCap.classList.add('ap-fade'); if (partChanged) apPart.classList.add('ap-fade');
   clearTimeout(apTimer);
   apTimer = setTimeout(() => { write(); apCap.classList.remove('ap-fade'); apPart.classList.remove('ap-fade'); }, 220);
+}
+function apShift(i) { // 썸네일 바가 화면보다 길 때 선택한 썸네일이 보이도록 옆으로 이동
+  let x = 0, aL = 0, aR = 0;
+  AP.forEach((it, j) => { const ph = it.ar < 1, h = j === i ? (ph ? 236 : 173) : 147, w = h * it.ar;
+    if (j === i) { aL = x; aR = x + w; } x += w + 15; });
+  const total = x - 15, maxShift = Math.max(0, total - 1840);
+  const shift = clamp(aR - 1840, 0, maxShift);
+  apStrip.style.transform = `translateX(${40 - shift}px)`;
 }
 setAp(0, true);
 // 화면에 보일 때 키보드 ← → 로도 넘기기
