@@ -29,6 +29,12 @@ img,video{display:block}
 
 /* ---------- 정적 섹션 (피그마 프레임 이미지 그대로) ---------- */
 .static img{width:100%;height:auto}
+#demo{position:relative}
+#demo .demo-scr{position:absolute;left:30.38%;top:54.74%;width:39.32%;height:40.23%;border-radius:1.7%/2.4%;overflow:hidden;background:#2a3444;z-index:1}
+#demo .demo-scr video{position:absolute;inset:0;width:100%;height:100%}
+#demo .demo-scr .bg{object-fit:cover;filter:blur(18px) brightness(.8);transform:scale(1.15)}
+#demo .demo-scr .fg{object-fit:contain}
+
 .reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 
@@ -485,7 +491,7 @@ img,video{display:block}
 </section>
 
 <!-- 11~ : 아직 인터랙션 없음 -->
-<section class="static"><img src="assets/section11.jpg" width="1919" height="1341" alt="Type: WALL OS, CLIMATE GLASS, MOBILE HEALTH" data-ph="section11"></section>
+<section class="static" id="demo"><div class="demo-scr"><video class="bg" src="assets/wall_demo.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><video class="fg" src="assets/wall_demo.mp4" poster="assets/wall_demo_poster.jpg" muted loop playsinline autoplay preload="auto"></video></div><img src="assets/section11.jpg" width="1919" height="1341" alt="Type: WALL OS, CLIMATE GLASS, MOBILE HEALTH" data-ph="section11"></section>
 
 <section class="static"><img src="assets/footer.jpg" width="1920" height="475" alt="POLAmorph — STUD. 22561079 이주빈 / PROF 김도현 교수님" data-ph="footer"></section>
 
@@ -860,8 +866,20 @@ $$('.static img[data-ph], .lay[data-ph]').forEach(img => {
 fit(); onScroll();
 window.addEventListener('resize', () => { fit(); onScroll(); });
 window.addEventListener('scroll', onScroll, { passive: true });
+/* ---------- demo video (WALL OS) ---------- */
+(() => {
+  const sec = $('#demo'); if (!sec) return;
+  const fg = sec.querySelector('.fg'), bg = sec.querySelector('.bg');
+  fg.addEventListener('seeked', () => { bg.currentTime = fg.currentTime; });
+  fg.addEventListener('timeupdate', () => { if (Math.abs(bg.currentTime - fg.currentTime) > .15) bg.currentTime = fg.currentTime; });
+  new IntersectionObserver(e => {
+    const on = e[0].isIntersecting;
+    [fg, bg].forEach(v => on ? v.play().catch(()=>{}) : v.pause());
+  }, { threshold: .15 }).observe(sec);
+})();
 requestAnimationFrame(loop);
 })();
+
 </script>
 </body>
 </html>
