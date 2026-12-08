@@ -80,14 +80,13 @@ img,video{display:block}
 .pt-label .eyebrow{font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:3px;color:#7f8a99;text-transform:uppercase}
 .pt-label .big{font-weight:500;font-size:32px;letter-spacing:-.6px}
 .pt-label .ko{font-size:16px;color:#9aa3ae;margin-top:8px}
-.step{position:absolute;width:560px;text-align:right;opacity:.28;transform:translateY(16px);transition:opacity .8s ease,transform .8s var(--ease-out)}
-.step.on{opacity:1;transform:none}
-.step .lb{font-size:15px;color:#9fd3ff;letter-spacing:.2px}
-.step .dv{font-size:24px;font-weight:500;letter-spacing:-.4px;margin-top:6px}
-.step .ds{font-size:15px;line-height:1.6;color:#9aa3ae;margin-top:10px}
-.step .th{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
-.step .th img{height:92px;display:block;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.step .th img.ph{border-radius:10px}
+.step{position:absolute;white-space:nowrap;opacity:.25;transition:opacity .7s ease,transform .7s var(--ease-out)}
+.step .n{font-size:20px;font-weight:500;letter-spacing:-.2px}
+.step .ko{font-size:15px;color:#9aa3ae;margin-top:6px;line-height:1.6}
+.step.left{text-align:right;transform:translate(calc(-100% - 34px),-50%)}
+.step.right{transform:translate(34px,-50%)}
+.step.on{opacity:1}
+.step.left.on{transform:translate(calc(-100% - 40px),-50%)}.step.right.on{transform:translate(40px,-50%)}
 .film-card{left:1243px;top:520px;width:420px;height:246px;cursor:pointer;will-change:transform}
 .film-card .clip{position:absolute;inset:0;overflow:hidden}
 .film-card .card{width:420px;height:246px;object-fit:cover;display:block;transition:transform 1s var(--ease-out),filter .6s ease}
@@ -544,26 +543,22 @@ new IntersectionObserver(e => {
 const flow = $('#flow'), track = $('#track'), L = track.getTotalLength();
 track.style.strokeDasharray = L; track.style.strokeDashoffset = L;
 const dot = $('#dot'), dotGlow = $('#dotGlow'), homeG = $('#home');
-const STEPS = [ // 감지 → 분석 → 조절 : 각 단계에서 쓰이는 실제 화면
-  { t: .22, lb: '01 · SENSING 감지', dv: 'CLIMATE GLASS · MOBILE HEALTH',
-    ds: '창문이 외부 기온 −32°, 풍속 24 m/s와 유리 결빙을 감지하고,<br>손목 웨어러블이 사용자의 피부 온도 32.6°를 측정합니다.', th: ['ha_4.jpg', 'ha_6.jpg'] },
-  { t: .50, lb: '02 · ANALYZING 분석', dv: 'WALL OS',
-    ds: '월패드가 바깥 날씨와 몸 상태 데이터를 한곳에 모아,<br>공간별 목표 온도 23°와 보호 모드를 판단합니다.', th: ['ha_1.jpg'] },
-  { t: .78, lb: '03 · ADAPTING 조절', dv: 'WALL OS → CLIMATE GLASS',
-    ds: '난방을 21°에서 23°로 올리고 열회수 환기로 찬 공기를 막으며,<br>창문은 단열을 강화하고 북측 유리를 제상합니다.', th: ['ha_2.jpg', 'ha_5.jpg'] },
+const STEPS = [
+  { t: .25, n: 'SENSING', ko: 'CLIMATE GLASS · MOBILE HEALTH<br>창문이 외부 기온·결빙을, 웨어러블이 피부 온도를 감지', side: 'left' },
+  { t: .50, n: 'ANALYZING', ko: 'WALL OS<br>날씨와 몸 상태를 모아 목표 온도 23°와 보호 모드 판단', side: 'right' },
+  { t: .75, n: 'ADAPTING', ko: 'WALL OS → CLIMATE GLASS<br>난방·열회수 환기를 조절하고 창문 단열 강화·제상', side: 'left' },
 ];
 const nodesG = $('#nodes'), stepsWrap = $('#steps');
 STEPS.forEach(s => {
   const p = track.getPointAtLength(L * s.t);
   const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 6);
+  c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 5);
   c.setAttribute('fill', '#000'); c.setAttribute('stroke', 'rgba(255,255,255,.35)'); c.setAttribute('stroke-width', 1.5);
   c.style.transition = 'fill .6s, stroke .6s'; nodesG.appendChild(c); s.node = c;
   const el = document.createElement('div');
-  el.className = 'step';
-  el.style.left = (p.x - 80 - 560) + 'px'; el.style.top = (p.y - 34) + 'px';
-  el.innerHTML = `<div class="lb">${s.lb}</div><div class="dv">${s.dv}</div><div class="ds">${s.ds}</div>` +
-    `<div class="th">${s.th.map(f => `<img src="assets/${f}" alt="" class="${/ha_(6|7|10)/.test(f) ? 'ph' : ''}">`).join('')}</div>`;
+  el.className = 'step ' + s.side;
+  el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+  el.innerHTML = `<div class="n">${s.n}</div><div class="ko">${s.ko}</div>`;
   stepsWrap.appendChild(el); s.el = el;
 });
 
