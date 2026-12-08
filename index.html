@@ -57,13 +57,23 @@ img,video{display:block}
 /* ---------- 04 FLOW / WATCH FILM (스크롤 경로) ---------- */
 #flow{background:#000;color:#fff}
 #flow canvas.snow{position:absolute;inset:0;width:1920px;height:1856px;pointer-events:none;opacity:.55}
+#home .disc{fill:rgba(159,211,255,.16);transition:fill .8s ease}
+#home .house{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.55);transition:fill .8s ease,stroke .8s ease}
+#home .halo{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .8s ease,transform 1.2s var(--ease-out)}
+#home .pulse{opacity:0;transform-box:fill-box;transform-origin:center}
+#home.arrive .disc{fill:#cfeaff}
+#home.arrive .house{fill:#0b1a35;stroke:#0b1a35}
+#home.arrive .halo{opacity:1;transform:scale(2.6);animation:homeGlow 2.4s ease-in-out .8s infinite}
+#home.arrive .pulse{animation:homePulse 2.4s ease-out infinite}
+@keyframes homePulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes homeGlow{0%,100%{opacity:1}50%{opacity:.55}}
 .flow-svg{position:absolute;left:0;top:0;width:1920px;height:1856px;overflow:visible}
 .pt-label{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap;transition:opacity .8s ease,transform .8s var(--ease-out)}
 .pt-label .eyebrow{font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:3px;color:#7f8a99;text-transform:uppercase}
-.pt-label .big{font-family:Orbitron,sans-serif;font-weight:500;font-size:30px;letter-spacing:1px;margin-top:10px}
+.pt-label .big{font-weight:500;font-size:32px;letter-spacing:-.6px}
 .pt-label .ko{font-size:16px;color:#9aa3ae;margin-top:8px}
 .step{position:absolute;white-space:nowrap;opacity:.25;transition:opacity .7s ease,transform .7s var(--ease-out)}
-.step .n{font-family:Orbitron,sans-serif;font-size:18px;letter-spacing:2px}
+.step .n{font-size:20px;font-weight:500;letter-spacing:-.2px}
 .step .ko{font-size:15px;color:#9aa3ae;margin-top:6px}
 .step.left{text-align:right;transform:translate(calc(-100% - 34px),-50%)}
 .step.right{transform:translate(34px,-50%)}
@@ -74,7 +84,7 @@ img,video{display:block}
 .film-card .card{width:420px;height:246px;object-fit:cover;display:block;transition:transform 1s var(--ease-out),filter .6s ease}
 .film-card:hover .card{transform:scale(1.05);filter:brightness(1.05)}
 .film-cap{position:absolute;left:0;top:264px;width:420px}
-.film-cap .t{font-family:Orbitron,sans-serif;font-size:16px;letter-spacing:1px}
+.film-cap .t{font-size:17px;font-weight:500;letter-spacing:-.2px}
 .film-cap .ko{font-size:15px;color:#9aa3ae;margin-top:6px}
 
 /* 필름 모달 */
@@ -82,9 +92,9 @@ img,video{display:block}
 #film.open{opacity:1;pointer-events:auto}
 #film video{width:100%;height:100%;object-fit:contain;transform:scale(1.08);transition:transform 1.2s var(--ease-out)}
 #film.open video{transform:none}
-#film .close{position:absolute;top:28px;right:36px;color:#fff;font:400 15px Orbitron,sans-serif;letter-spacing:2px;background:none;border:1px solid rgba(255,255,255,.4);padding:10px 18px;cursor:pointer}
+#film .close{position:absolute;top:28px;right:36px;color:#fff;font:500 15px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.5px;background:none;border:1px solid rgba(255,255,255,.4);padding:10px 18px;cursor:pointer}
 #film .cap{position:absolute;left:40px;bottom:36px;color:#fff}
-#film .cap .t{font-family:Orbitron,sans-serif;font-size:20px;letter-spacing:1px}
+#film .cap .t{font-size:22px;font-weight:500;letter-spacing:-.3px}
 #film .cap .ko{font-size:15px;color:#c9d0d8;margin-top:6px}
 
 /* 02 OVERVIEW : 스크롤하면 글자가 한 줄씩 떠오름 */
@@ -287,6 +297,7 @@ img,video{display:block}
     <canvas class="snow" width="1920" height="1856"></canvas>
     <svg class="flow-svg" viewBox="0 0 1920 1856">
       <defs>
+        <radialGradient id="homeGlow"><stop offset=".3" stop-color="#bfe6ff" stop-opacity=".85"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient>
         <radialGradient id="glow"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient>
       </defs>
       <!-- 시작점 (ARCTIC CIRCLE 아래) -->
@@ -297,21 +308,20 @@ img,video{display:block}
       <g id="nodes"></g>
       <!-- 스마트 홈 (도착) -->
       <g id="home" transform="translate(960 1560)">
-        <circle r="46" fill="none" stroke="rgba(255,255,255,.2)"/>
-        <circle id="homeRing" r="46" fill="none" stroke="#9fd3ff" stroke-width="2" stroke-dasharray="289" stroke-dashoffset="289"/>
-        <path d="M-16 4 L0 -12 L16 4 V18 H-16 Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle class="halo" r="46" fill="url(#homeGlow)"/>
+        <circle class="pulse" r="46" fill="none" stroke="#bfe6ff" stroke-width="2"/>
+        <circle class="disc" r="46"/>
+        <path class="house" d="M-17 2 L0 -15 L17 2 V19 H-17 Z" stroke-linejoin="round" stroke-width="2"/>
       </g>
       <circle id="dotGlow" r="34" fill="url(#glow)"/>
       <circle id="dot" r="7" fill="#e6f6ff"/>
     </svg>
 
-    <div class="pt-label" id="startLabel" style="left:960px;top:150px">
-      <div class="eyebrow">Extreme Environment</div>
+    <div class="pt-label" id="startLabel" style="left:960px;top:168px">
       <div class="big">ARCTIC CIRCLE</div>
       <div class="ko">북극의 극한 환경</div>
     </div>
     <div class="pt-label" id="endLabel" style="left:960px;top:1630px;opacity:.25">
-      <div class="eyebrow">Adaptive Living</div>
       <div class="big">POLAmorph SMART HOME</div>
       <div class="ko">환경 변화에 대응하는 주거 공간</div>
     </div>
@@ -529,7 +539,7 @@ panels.forEach(p => { p.addEventListener('mouseenter', () => activate(p)); p.add
 /* ---------- 04 FLOW ---------- */
 const flow = $('#flow'), track = $('#track'), L = track.getTotalLength();
 track.style.strokeDasharray = L; track.style.strokeDashoffset = L;
-const dot = $('#dot'), dotGlow = $('#dotGlow'), homeRing = $('#homeRing');
+const dot = $('#dot'), dotGlow = $('#dotGlow'), homeG = $('#home');
 const STEPS = [
   { t: .25, n: 'SENSING', ko: '외부 환경 감지', side: 'left' },
   { t: .50, n: 'ANALYZING', ko: '기후 데이터 분석', side: 'right' },
@@ -663,7 +673,8 @@ function loop() {
   dotGlow.setAttribute('r', 30 + Math.sin(performance.now() / 300) * 6);
   STEPS.forEach(s => { const on = prog >= s.t - .01; s.el.classList.toggle('on', on); s.node.setAttribute('fill', on ? '#9fd3ff' : '#000'); s.node.setAttribute('stroke', on ? '#9fd3ff' : 'rgba(255,255,255,.35)'); });
   const end = clamp((prog - .9) / .1, 0, 1);
-  homeRing.setAttribute('stroke-dashoffset', 289 * (1 - end));
+  homeG.classList.toggle('arrive', prog > .985);
+  const dv = prog > .985 ? 0 : 1; dot.style.opacity = dv; dotGlow.style.opacity = dv;
   $('#endLabel').style.opacity = .25 + end * .75;
   filmCard.style.transform = `translateY(${fcY}px)`;
   if (flowVisible) {
