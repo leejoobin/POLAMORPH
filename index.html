@@ -45,7 +45,9 @@ img,video{display:block}
 /* ---------- 03 MAIN DEVICE (가로 아코디언) ---------- */
 #device{background:#fff}
 .panels{position:absolute;inset:0;display:flex;gap:2px;height:1080px;background:#fff}
-.panel{position:relative;flex:0 0 471px;height:1080px;overflow:hidden;cursor:pointer;background:#d9dce1;transition:flex-basis 1.1s var(--ease)}
+.panel{position:relative;flex:0 0 471px;height:1080px;overflow:hidden;cursor:pointer;background:#d9dce1;transition:flex-basis 1.1s var(--ease),opacity 1s ease,transform 1.2s var(--ease-out)}
+#device:not(.in) .panel{opacity:0;transform:translateY(90px)}
+#device.in .panel:nth-child(2){transition-delay:0s,.12s,.12s}#device.in .panel:nth-child(3){transition-delay:0s,.24s,.24s}
 .panel.active{flex-basis:974px}
 .panel .lay{position:absolute;left:0;top:0;height:1080px;max-width:none;transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1.6s var(--ease-out)}
 .panel .lay.on{width:974px;transform:scale(1.04);filter:blur(10px);opacity:0}
@@ -72,13 +74,14 @@ img,video{display:block}
 .pt-label .eyebrow{font-family:Orbitron,sans-serif;font-size:14px;letter-spacing:3px;color:#7f8a99;text-transform:uppercase}
 .pt-label .big{font-weight:500;font-size:32px;letter-spacing:-.6px}
 .pt-label .ko{font-size:16px;color:#9aa3ae;margin-top:8px}
-.step{position:absolute;white-space:nowrap;opacity:.25;transition:opacity .7s ease,transform .7s var(--ease-out)}
-.step .n{font-size:20px;font-weight:500;letter-spacing:-.2px}
-.step .ko{font-size:15px;color:#9aa3ae;margin-top:6px}
-.step.left{text-align:right;transform:translate(calc(-100% - 34px),-50%)}
-.step.right{transform:translate(34px,-50%)}
-.step.on{opacity:1}
-.step.left.on{transform:translate(calc(-100% - 40px),-50%)}.step.right.on{transform:translate(40px,-50%)}
+.step{position:absolute;width:560px;text-align:right;opacity:.28;transform:translateY(16px);transition:opacity .8s ease,transform .8s var(--ease-out)}
+.step.on{opacity:1;transform:none}
+.step .lb{font-size:15px;color:#9fd3ff;letter-spacing:.2px}
+.step .dv{font-size:24px;font-weight:500;letter-spacing:-.4px;margin-top:6px}
+.step .ds{font-size:15px;line-height:1.6;color:#9aa3ae;margin-top:10px}
+.step .th{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.step .th img{height:92px;display:block;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.step .th img.ph{border-radius:10px}
 .film-card{left:1243px;top:520px;width:420px;height:246px;cursor:pointer;will-change:transform}
 .film-card .clip{position:absolute;inset:0;overflow:hidden}
 .film-card .card{width:420px;height:246px;object-fit:cover;display:block;transition:transform 1s var(--ease-out),filter .6s ease}
@@ -96,6 +99,10 @@ img,video{display:block}
 #film .cap{position:absolute;left:40px;bottom:36px;color:#fff}
 #film .cap .t{font-size:22px;font-weight:500;letter-spacing:-.3px}
 #film .cap .ko{font-size:15px;color:#c9d0d8;margin-top:6px}
+
+/* 05 PERSONA */
+.pe-card{opacity:0;transform:translateY(90px);transition:opacity 1.1s ease,transform 1.3s var(--ease-out)}
+.pe-card.in{opacity:1;transform:none}
 
 /* 02 OVERVIEW : 스크롤하면 글자가 한 줄씩 떠오름 */
 .ov-bg{position:absolute;left:0;top:-40px;width:1920px;height:1769px;object-fit:cover;will-change:transform}
@@ -166,22 +173,23 @@ img,video{display:block}
 .anim.in .rv{opacity:1;transform:none}
 .anim.in .d1{transition-delay:.12s}.anim.in .d2{transition-delay:.24s}.anim.in .d3{transition-delay:.36s}
 
-/* ---- 12 CONNECTED HOME ---- */
-#system{background:#fff;color:#000}
-#system .sx-sub{color:#838383}
-.col{position:absolute;top:330px;width:578px}
-.col .box{height:340px;background:#EBF3F8;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.col .box img{display:block;transition:transform 1.2s var(--ease-out)}
-.col:hover .box img{transform:scale(1.04)}
-.col .tx{margin-top:110px}
-.col .sx-sub{margin-top:2px}
-.col .sx-body{color:#3c3c3c;margin-top:24px;width:520px}
+/* ---- 12 EMERGENCY RESPONSE ---- */
+#system{background:#000;color:#fff}
+#system .sx-sub{color:#9aa3ae}
+.em-img{object-fit:cover;display:block;transition:transform 1.1s var(--ease-out),filter .5s ease}
+.em-img.ph{border-radius:22px}
+#system.in .em-img:hover{transform:translateY(-8px)}
+.em-tx{top:808px}
+.em-tx .sx-sub{margin-top:2px}
+.em-tx .sx-body{color:#c4c4c4;margin-top:22px}
 .wire{position:absolute;left:0;top:0;overflow:visible}
-.wire line{stroke:#DFDFE1;stroke-width:1.5;transition:stroke .5s}
-.wire .on line,.wire line.on{stroke:#1F325C}
-.wire circle.nd{fill:#fff;stroke:#1F325C;stroke-width:1.5}
-.wire circle.pk{fill:#1F325C}
-.wire text{font:400 14px "Pretendard Variable",Pretendard,sans-serif;fill:#838383;letter-spacing:-.14px}
+.wire line{stroke:rgba(255,255,255,.22);stroke-width:1.5;transition:stroke .5s}
+.wire g.on line{stroke:#9fd3ff}
+.wire circle.nd{fill:#000;stroke:#9fd3ff;stroke-width:1.5}
+.wire circle.nd.hot{fill:#ff7a6b;stroke:#ff7a6b;animation:ndPulse 1.6s ease-in-out infinite}
+@keyframes ndPulse{50%{opacity:.45}}
+.wire circle.pk{fill:#cfeaff}
+.wire text{font:400 14px "Pretendard Variable",Pretendard,sans-serif;fill:#8fa3ba;letter-spacing:-.14px}
 
 /* ---- 13 CLIMATE GLASS × WALL OS ---- */
 #glasslink{background:#EBF3F8;color:#000}
@@ -341,7 +349,16 @@ img,video{display:block}
   <div class="cap"><div class="t">Living in Extreme Climate</div><div class="ko">극한의 환경 속 일상</div></div>
 </div>
 
-<!-- 05~07 DESIGN SYSTEM : 인터랙션 없음 -->
+<!-- 05 PERSONA : 텍스트 박스가 스크롤하면 떠오름 -->
+<section id="persona" class="frame" data-w="1920" data-h="3426">
+  <div class="stage" style="height:3426px">
+    <img class="abs" src="assets/persona_bg.jpg" style="left:0;top:0;width:1920px;height:3426px" alt="Persona">
+    <img class="abs pe-card" src="assets/persona_card1.jpg" style="left:49px;top:445px;width:739px;height:427px" alt="서지안 · 28세 · 환경 데이터 연구원">
+    <img class="abs pe-card" src="assets/persona_card2.jpg" style="left:1132px;top:1995px;width:739px;height:427px" alt="이도윤 · 32세 · 주거 시설 엔지니어">
+  </div>
+</section>
+
+<!-- 06~08 DESIGN SYSTEM : 인터랙션 없음 -->
 <section class="static"><img src="assets/keyword.jpg" width="1920" height="571" alt="Design keyword" data-ph="keyword"></section>
 <section class="static"><img src="assets/color.jpg" width="1920" height="1757" alt="Color" data-ph="color"></section>
 <section class="frame typo" data-w="1920" data-h="992">
@@ -360,63 +377,37 @@ img,video{display:block}
 </section>
 
 <!-- 08 PERSONA / 09 WINDOW : 가벼운 등장·패럴럭스 -->
-<section class="static"><img class="reveal" src="assets/persona.jpg" width="1920" height="3426" alt="Persona" data-ph="persona"></section>
 <section class="static" id="window"><img src="assets/window.jpg" width="1919" height="1083" alt="Climate Glass" data-ph="window"></section>
 
-<!-- 12 CONNECTED HOME : 세 기기의 역할과 연결 -->
-<section id="system" class="frame anim" data-w="1920" data-h="1040">
-  <div class="stage" style="height:1040px">
-    <div class="abs sx-title rv" style="left:52px;top:110px">Connected Home</div>
-    <div class="abs sx-sub rv d1" style="left:52px;top:215px;width:640px">WALL OS를 중심으로 창문과 모바일이 연결되어,<br>집이 바깥 날씨와 사용자의 몸 상태에 맞춰 스스로 움직입니다.</div>
+<!-- 12 EMERGENCY RESPONSE : 세 기기가 위험 상황에 함께 대응 -->
+<section id="system" class="frame anim" data-w="1920" data-h="1060">
+  <div class="stage" style="height:1060px">
+    <div class="abs sx-title rv" style="left:52px;top:110px">Emergency Response</div>
+    <div class="abs sx-sub rv d1" style="left:52px;top:215px;width:760px">결빙으로 창문에 균열이 생기는 순간,<br>세 기기가 하나로 연결되어 동시에 대응합니다.</div>
 
-    <svg class="wire rv d2" width="1920" height="1040" viewBox="0 0 1920 1040">
-      <g id="segL"><line x1="341" y1="720" x2="959" y2="720"/>
-        <circle class="pk" r="3.5" cy="720"><animate attributeName="cx" values="341;959" dur="2.6s" repeatCount="indefinite"/></circle>
-        <circle class="pk" r="3.5" cy="720"><animate attributeName="cx" values="959;341" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle></g>
-      <g id="segR"><line x1="959" y1="720" x2="1579" y2="720"/>
-        <circle class="pk" r="3.5" cy="720"><animate attributeName="cx" values="1579;959" dur="2.6s" repeatCount="indefinite"/></circle>
-        <circle class="pk" r="3.5" cy="720"><animate attributeName="cx" values="959;1579" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle></g>
-      <text x="650" y="704" text-anchor="middle">채광 · 결빙 신호</text>
-      <text x="1269" y="704" text-anchor="middle">체온 · 귀가 정보</text>
-      <circle class="nd" cx="341" cy="720" r="6"/><circle class="nd" cx="959" cy="720" r="6"/><circle class="nd" cx="1579" cy="720" r="6"/>
+    <img class="abs em-img rv d1" data-s="L" src="assets/ha_1.jpg" style="left:52px;top:330px;width:640px;height:380px" alt="WALL OS 자동 보호 화면">
+    <img class="abs em-img rv d2" data-s="C" src="assets/ha_9.jpg" style="left:742px;top:330px;width:676px;height:380px" alt="CLIMATE GLASS 긴급 보호 모드 화면">
+    <img class="abs em-img ph rv d3" data-s="R" src="assets/ha_10.jpg" style="left:1468px;top:330px;width:175px;height:380px" alt="MOBILE HEALTH 긴급 모드 화면">
+
+    <svg class="wire rv d2" width="1920" height="1060" viewBox="0 0 1920 1060">
+      <line class="base" x1="52" y1="764" x2="1868" y2="764"/>
+      <g id="segL"><line x1="372" y1="764" x2="1080" y2="764"/>
+        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;372" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;372" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle></g>
+      <g id="segR"><line x1="1080" y1="764" x2="1555" y2="764"/>
+        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;1555" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;1555" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle></g>
+      <text x="726" y="748" text-anchor="middle">← 잠금 · 셔터 · 제상 제어</text>
+      <text x="1318" y="748" text-anchor="middle">긴급 알림 · 대응 안내 →</text>
+      <circle class="nd" cx="372" cy="764" r="6"/><circle class="nd hot" cx="1080" cy="764" r="7"/><circle class="nd" cx="1555" cy="764" r="6"/>
     </svg>
 
-    <div class="col rv d1" data-s="L" style="left:52px">
-      <div class="box"><img src="assets/ha_4.jpg" style="width:578px" alt="CLIMATE GLASS 화면"></div>
-      <div class="tx"><div class="sx-name">CLIMATE GLASS</div><div class="sx-sub">Smart Window</div>
-        <div class="sx-body">외부 온도 · 풍속 · 채광량을 감지해 월패드와 공유하고,<br>결빙과 눈보라 같은 위험 상황에 먼저 대응합니다.</div></div>
-    </div>
-    <div class="col rv d2" data-s="C" style="left:670px">
-      <div class="box"><img src="assets/ha_1.jpg" style="height:340px" alt="WALL OS 화면"></div>
-      <div class="tx"><div class="sx-name">WALL OS</div><div class="sx-sub">Central Control System</div>
-        <div class="sx-body">전체 환경 · 온도 조절 · 공기 관리 · 채광 조절 · 창문 보호 · 에너지.<br>집의 6가지 환경을 한 화면에서 관리하고, 창문과 모바일이<br>보낸 신호에 맞춰 자동으로 조절합니다.</div></div>
-    </div>
-    <div class="col rv d3" data-s="R" style="left:1290px">
-      <div class="box"><img src="assets/ha_6.jpg" style="height:300px" alt="MOBILE HEALTH 화면"></div>
-      <div class="tx"><div class="sx-name">MOBILE HEALTH</div><div class="sx-sub">Wearable Health Monitoring</div>
-        <div class="sx-body">손목 웨어러블로 체온과 신체 상태를 측정하고,<br>그 변화를 집에 전달해 실내 환경을 미리 맞춥니다.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 13 CLIMATE GLASS × WALL OS : 채광 연동 / 결빙·재난 대응 -->
-<section id="glasslink" class="frame anim" data-w="1920" data-h="1000">
-  <div class="stage" style="height:1000px">
-    <div class="abs sx-title rv" style="left:52px;top:110px">Climate Glass × Wall OS</div>
-    <div class="media rv d1">
-      <img class="on" src="assets/ha_4.jpg" alt="CLIMATE GLASS 채광 조절 화면">
-      <img src="assets/ha_9.jpg" alt="CLIMATE GLASS 긴급 보호 모드 화면">
-    </div>
-    <div class="items rv d2">
-      <div class="item on" data-i="0"><i class="prog"></i>
-        <div class="no">01</div><div class="sx-name">채광 연동</div>
-        <div class="sx-body">창문이 측정한 채광량과 눈부심을 월패드의 채광 조절과 공유해,<br>극야와 설원의 반사광 속에서도 실내 빛을 일정하게 유지합니다.<div class="flow">투과율 38% · 단열 모드 강화 · WALL OS 연동 중</div></div>
-      </div>
-      <div class="item" data-i="1"><i class="prog"></i>
-        <div class="no">02</div><div class="sx-name">결빙 · 재난 대응</div>
-        <div class="sx-body">강풍과 결빙이 감지되면 창문이 먼저 제상과 단열을 시작하고,<br>월패드와 모바일에 상황과 조치 내역을 함께 알립니다.<div class="flow">강풍 감지 → 북측 창문 제상 → 단열 강화 → 채광 38%</div></div>
-      </div>
-    </div>
+    <div class="abs em-tx rv d1" style="left:52px;width:600px"><div class="sx-name">WALL OS</div><div class="sx-sub">자동 보호 모드</div>
+      <div class="sx-body">창문 잠금, 단열 강화, 제상을 한 번에 실행하고<br>집 전체의 보호 상태를 한 화면에서 보여줍니다.</div></div>
+    <div class="abs em-tx rv d2" style="left:742px;width:640px"><div class="sx-name">CLIMATE GLASS</div><div class="sx-sub">긴급 보호 모드</div>
+      <div class="sx-body">결빙으로 인한 유리 균열을 감지하면 창문을 잠그고<br>보호 셔터를 내리며, 월패드와 휴대폰에 즉시 알립니다.</div></div>
+    <div class="abs em-tx rv d3" style="left:1468px;width:400px"><div class="sx-name">MOBILE HEALTH</div><div class="sx-sub">긴급 모드</div>
+      <div class="sx-body">창문에서 떨어지라는 대응 방법과<br>보호 셔터 작동 상태를 안내하고,<br>관리실 긴급 호출을 연결합니다.</div></div>
   </div>
 </section>
 
@@ -536,27 +527,37 @@ requestAnimationFrame(() => setTimeout(() => $('#hero').classList.add('ready'), 
 const panels = $$('.panel');
 function activate(p) { if (!p.classList.contains('active')) panels.forEach(x => x.classList.toggle('active', x === p)); }
 panels.forEach(p => { p.addEventListener('mouseenter', () => activate(p)); p.addEventListener('click', () => activate(p)); });
+// 화면에 들어올 때마다 WALL OS 화면이 먼저 보이도록 초기화 + 패널이 아래에서 떠오름
+new IntersectionObserver(e => {
+  const x = e[0];
+  if (x.isIntersecting) { activate(panels[0]); $('#device').classList.add('in'); }
+  else { $('#device').classList.remove('in'); activate(panels[0]); }
+}, { threshold: .15 }).observe($('#device'));
 
 /* ---------- 04 FLOW ---------- */
 const flow = $('#flow'), track = $('#track'), L = track.getTotalLength();
 track.style.strokeDasharray = L; track.style.strokeDashoffset = L;
 const dot = $('#dot'), dotGlow = $('#dotGlow'), homeG = $('#home');
-const STEPS = [
-  { t: .25, n: 'SENSING', ko: '외부 환경 감지', side: 'left' },
-  { t: .50, n: 'ANALYZING', ko: '기후 데이터 분석', side: 'right' },
-  { t: .75, n: 'ADAPTING', ko: '실내 환경 자동 조절', side: 'left' },
+const STEPS = [ // 감지 → 분석 → 조절 : 각 단계에서 쓰이는 실제 화면
+  { t: .22, lb: '01 · SENSING 감지', dv: 'CLIMATE GLASS · MOBILE HEALTH',
+    ds: '창문이 외부 기온 −32°, 풍속 24 m/s와 유리 결빙을 감지하고,<br>손목 웨어러블이 사용자의 피부 온도 32.6°를 측정합니다.', th: ['ha_4.jpg', 'ha_6.jpg'] },
+  { t: .50, lb: '02 · ANALYZING 분석', dv: 'WALL OS',
+    ds: '월패드가 바깥 날씨와 몸 상태 데이터를 한곳에 모아,<br>공간별 목표 온도 23°와 보호 모드를 판단합니다.', th: ['ha_1.jpg'] },
+  { t: .78, lb: '03 · ADAPTING 조절', dv: 'WALL OS → CLIMATE GLASS',
+    ds: '난방을 21°에서 23°로 올리고 열회수 환기로 찬 공기를 막으며,<br>창문은 단열을 강화하고 북측 유리를 제상합니다.', th: ['ha_2.jpg', 'ha_5.jpg'] },
 ];
 const nodesG = $('#nodes'), stepsWrap = $('#steps');
 STEPS.forEach(s => {
   const p = track.getPointAtLength(L * s.t);
   const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 5);
+  c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 6);
   c.setAttribute('fill', '#000'); c.setAttribute('stroke', 'rgba(255,255,255,.35)'); c.setAttribute('stroke-width', 1.5);
   c.style.transition = 'fill .6s, stroke .6s'; nodesG.appendChild(c); s.node = c;
   const el = document.createElement('div');
-  el.className = 'step ' + s.side;
-  el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
-  el.innerHTML = `<div class="n">${s.n}</div><div class="ko">${s.ko}</div>`;
+  el.className = 'step';
+  el.style.left = (p.x - 80 - 560) + 'px'; el.style.top = (p.y - 34) + 'px';
+  el.innerHTML = `<div class="lb">${s.lb}</div><div class="dv">${s.dv}</div><div class="ds">${s.ds}</div>` +
+    `<div class="th">${s.th.map(f => `<img src="assets/${f}" alt="" class="${/ha_(6|7|10)/.test(f) ? 'ph' : ''}">`).join('')}</div>`;
   stepsWrap.appendChild(el); s.el = el;
 });
 
@@ -760,34 +761,17 @@ function stageScale(el) { const st = el.closest('.stage'); return st.getBounding
 window.addEventListener('load', () => requestAnimationFrame(() => $$('.typo-live').forEach(initTypo)));
 
 
-/* ---------- 12 CONNECTED HOME ---------- */
+/* ---------- 12 EMERGENCY RESPONSE ---------- */
 const sysSec = $('#system');
-$$('#system .col').forEach(c => {
-  c.addEventListener('mouseenter', () => {
-    const s = c.dataset.s;
-    $('#segL line').classList.toggle('on', s === 'L' || s === 'C');
-    $('#segR line').classList.toggle('on', s === 'R' || s === 'C');
-  });
-  c.addEventListener('mouseleave', () => $$('#system .wire line').forEach(l => l.classList.remove('on')));
+$$('#system .em-img').forEach(c => {
+  c.addEventListener('mouseenter', () => { const k = c.dataset.s;
+    $('#segL').classList.toggle('on', k !== 'R'); $('#segR').classList.toggle('on', k !== 'L'); });
+  c.addEventListener('mouseleave', () => { $('#segL').classList.remove('on'); $('#segR').classList.remove('on'); });
 });
 
-/* ---------- 13 CLIMATE GLASS × WALL OS ---------- */
-const glSec = $('#glasslink'), glImgs = $$('#glasslink .media img'), glItems = $$('#glasslink .item');
-let glIdx = 0, glTimer = null;
-function setGlass(i) {
-  glIdx = i;
-  glItems.forEach((it, j) => { it.classList.remove('on'); if (j === i) { void it.offsetWidth; it.classList.add('on'); } });
-  glImgs.forEach((im, j) => im.classList.toggle('on', j === i));
-}
-function glAuto() { clearTimeout(glTimer); glTimer = setTimeout(() => { setGlass((glIdx + 1) % glItems.length); glAuto(); }, 6500); }
-glItems.forEach((it, i) => it.addEventListener('click', () => { setGlass(i); glAuto(); }));
-
 /* ---------- 섹션 등장 · 자동 재생 ---------- */
-const anIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); if (e.target === glSec && !glTimer) { setGlass(glIdx); glAuto(); } }
-  else if (e.target === glSec) { clearTimeout(glTimer); glTimer = null; }
-}), { threshold: .25 });
-[sysSec, glSec, $('#outro')].forEach(s => anIO.observe(s));
+const anIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .25 });
+[sysSec, $('#outro')].forEach(s => anIO.observe(s));
 
 /* ---------- 14 COMING HOME ---------- */
 const hcSec = $('#homecoming'), hcStage = $('#hcStage'), hcN = 4;
@@ -842,6 +826,13 @@ function renderHome() {
     hcCx.globalAlpha = 1;
   }
 }
+
+/* ---------- 05 PERSONA ---------- */
+const peIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('in');
+  else if (e.boundingClientRect.top > 0) e.target.classList.remove('in');
+}), { threshold: .3 });
+$$('.pe-card').forEach(c => peIO.observe(c));
 
 /* ---------- 02 OVERVIEW ---------- */
 const ovSec = $('#overview'), ovBg = $('.ov-bg', ovSec), ovT = $('.ov-title', ovSec), ovB = $('.ov-body', ovSec);
