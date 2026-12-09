@@ -418,6 +418,8 @@ img,video{display:block}
 .dm-v video.ct{object-fit:contain}
 .dm-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 3.2s var(--ease-out)}
 .dm-s img.ct{object-fit:contain}
+.dm-s.gl{overflow:visible}
+.dm-s.gl img{object-fit:fill}
 .dm-s img.on{opacity:1;transform:none}
 .dm-v.soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .dm-cover{position:absolute;left:0;top:345px;width:560px;height:135px;background:#fff}
@@ -743,7 +745,7 @@ img,video{display:block}
     <div class="dm-l on" data-k="wall"><img src="assets/demo_wall.jpg" alt="WALL OS 구동 화면">
       <div class="dm-v" style="left:507.5px;top:734px;width:907.5px;height:538px;border-radius:12px"><video src="assets/wall_demo.mp4" poster="assets/wall_demo_poster.jpg" muted loop playsinline preload="auto"></video></div></div>
     <div class="dm-l" data-k="glass"><img src="assets/demo_glass.jpg" alt="CLIMATE GLASS 구동 화면" loading="lazy">
-      <div class="dm-v soft dm-s" style="left:513.5px;top:964.5px;width:259px;height:145.5px"><img src="assets/dm_g1.jpg" alt="" class="on" loading="lazy"><img src="assets/dm_g2.jpg" alt="" loading="lazy"><img src="assets/dm_g3.jpg" alt="" loading="lazy"><img src="assets/dm_g4.jpg" alt="" loading="lazy"></div></div>
+      <div class="dm-v dm-s gl" style="left:507px;top:959px;width:265px;height:149px"><img src="assets/dm_g1u.png" alt="" class="on" loading="lazy"><img src="assets/dm_g2u.png" alt="" loading="lazy"><img src="assets/dm_g3u.png" alt="" loading="lazy"><img src="assets/dm_g4u.png" alt="" loading="lazy"></div></div>
     <div class="dm-l" data-k="mobile"><img src="assets/demo_mobile.jpg" alt="MOBILE HEALTH 구동 화면" loading="lazy">
       <div class="dm-v dm-s" style="left:842px;top:766px;width:238px;height:494.5px;border-radius:30px;background:#F5F6F8"><img class="ct on" src="assets/dm_m1.jpg" alt="" loading="lazy"><img class="ct" src="assets/dm_m2.jpg" alt="" loading="lazy"><img class="ct" src="assets/dm_m3.jpg" alt="" loading="lazy"></div></div>
     <div class="dm-cover"></div>
