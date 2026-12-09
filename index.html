@@ -29,11 +29,6 @@ img,video{display:block}
 
 /* ---------- 정적 섹션 (피그마 프레임 이미지 그대로) ---------- */
 .static img{width:100%;height:auto}
-#demo{position:relative}
-#demo .demo-scr{position:absolute;left:26.37%;top:54.74%;width:47.34%;height:40.23%;border-radius:1.4%/2.4%;overflow:hidden;background:#2a3444;z-index:1}
-#demo .demo-scr video{position:absolute;inset:0;width:100%;height:100%}
-#demo .demo-scr .bg{object-fit:cover;filter:blur(18px) brightness(.8);transform:scale(1.15)}
-#demo .demo-scr .fg{object-fit:cover}
 
 .reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
@@ -383,6 +378,23 @@ img,video{display:block}
 .cl-main .lb{font-size:20px;color:#d8d8d8;letter-spacing:-.2px}
 .cl-main .lg{font-family:Orbitron,sans-serif;font-weight:600;font-size:110px;letter-spacing:-1.1px;line-height:1.51;text-transform:uppercase;margin-top:14px}
 .cl-main .tx{font-size:16px;line-height:1.6;color:#c4c4c4;margin-top:26px}
+
+/* ---- DEMO : 기기별 구동 영상 ---- */
+#demo{background:#fff}
+.dm-l{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.dm-l.on{opacity:1}
+.dm-l>img{position:absolute;left:0;top:0;width:1920px;height:1430px}
+.dm-v{position:absolute;overflow:hidden}
+.dm-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dm-v video.ct{object-fit:contain}
+.dm-v.soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.dm-cover{position:absolute;left:0;top:345px;width:560px;height:135px;background:#fff}
+.dm-type{position:absolute;left:40px;top:351px;width:470px}
+.dm-type button{display:flex;align-items:center;width:100%;height:32px;margin-bottom:8px;padding:0 0 0 10.5px;border:0;background:transparent;font:400 20px Inter,Pretendard,sans-serif;color:#000;text-align:left;cursor:pointer;position:relative;transition:color .3s ease}
+.dm-type button::before{content:"";position:absolute;inset:0;background:#E6E6E6;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease-out);z-index:-1}
+.dm-type button.on::before{transform:none}
+.dm-type button:not(.on):hover{color:#555}
+.dm-type{z-index:0}
 </style>
 </head>
 <body>
@@ -687,7 +699,22 @@ img,video{display:block}
 </section>
 
 <!-- 11~ : 아직 인터랙션 없음 -->
-<section class="static" id="demo"><div class="demo-scr"><video class="fg" src="assets/wall_demo.mp4" poster="assets/wall_demo_poster.jpg" muted loop playsinline autoplay preload="auto"></video></div><img src="assets/section11.jpg" width="1919" height="1341" alt="Type: WALL OS, CLIMATE GLASS, MOBILE HEALTH" data-ph="section11"></section>
+<section id="demo" class="frame" data-w="1920" data-h="1430">
+  <div class="stage" style="height:1430px">
+    <div class="dm-l on" data-k="wall"><img src="assets/demo_wall.jpg" alt="WALL OS 구동 화면">
+      <div class="dm-v" style="left:507.5px;top:734px;width:907.5px;height:538px;border-radius:12px"><video src="assets/wall_demo.mp4" poster="assets/wall_demo_poster.jpg" muted loop playsinline preload="auto"></video></div></div>
+    <div class="dm-l" data-k="glass"><img src="assets/demo_glass.jpg" alt="CLIMATE GLASS 구동 화면" loading="lazy">
+      <div class="dm-v soft" style="left:513.5px;top:964.5px;width:259px;height:145.5px"><video src="assets/glass_demo.mp4" poster="assets/glass_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div></div>
+    <div class="dm-l" data-k="mobile"><img src="assets/demo_mobile.jpg" alt="MOBILE HEALTH 구동 화면" loading="lazy">
+      <div class="dm-v" style="left:842px;top:766px;width:238px;height:494.5px;border-radius:30px;background:#F5F5F7"><video src="assets/mobile_demo.mp4" poster="assets/mobile_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div></div>
+    <div class="dm-cover"></div>
+    <div class="dm-type" id="dmType">
+      <button class="on" data-k="wall">WALL OS</button>
+      <button data-k="glass">CLIMATE GLASS</button>
+      <button data-k="mobile">MOBILE HEALTH</button>
+    </div>
+  </div>
+</section>
 
 <!-- 15 OUTRO : 핵심 가치 -->
 <section id="outro" class="frame anim" data-w="1920" data-h="900">
@@ -1155,14 +1182,20 @@ $$('.static img[data-ph], .lay[data-ph]').forEach(img => {
 fit(); onScroll();
 window.addEventListener('resize', () => { fit(); onScroll(); });
 window.addEventListener('scroll', onScroll, { passive: true });
-/* ---------- demo video (WALL OS) ---------- */
+/* ---------- DEMO : TYPE 선택 → 기기별 구동 영상 ---------- */
 (() => {
   const sec = $('#demo'); if (!sec) return;
-  const fg = sec.querySelector('.fg');
-  new IntersectionObserver(e => {
-    const on = e[0].isIntersecting;
-    on ? fg.play().catch(()=>{}) : fg.pause();
-  }, { threshold: .15 }).observe(sec);
+  let cur = 'wall', vis = false;
+  const vids = k => $$(`.dm-l[data-k="${k}"] video`, sec);
+  function show(k) {
+    $$('.dm-l', sec).forEach(l => l.classList.toggle('on', l.dataset.k === k));
+    $$('#dmType button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    $$('video', sec).forEach(v => { if (!vids(k).includes(v)) v.pause(); });
+    if (k !== cur) vids(k).forEach(v => { v.currentTime = 0; });
+    cur = k; if (vis) vids(k).forEach(v => v.play().catch(() => {}));
+  }
+  $$('#dmType button').forEach(b => { b.addEventListener('click', () => show(b.dataset.k)); b.addEventListener('mouseenter', () => show(b.dataset.k)); });
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? show(cur) : $$('video', sec).forEach(v => v.pause()); }, { threshold: .15 }).observe(sec);
 })();
 requestAnimationFrame(loop);
 })();
