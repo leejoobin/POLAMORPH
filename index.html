@@ -146,6 +146,13 @@ img,video{display:block}
 .ap-big img{position:absolute;left:50%;top:0;height:739px;transform:translateX(-50%) scale(.985);opacity:0;transition:opacity .6s ease,transform .9s var(--ease-out)}
 .ap-big img.on{opacity:1;transform:translateX(-50%) scale(1)}
 .ap-big img.phone{border-radius:40px}
+.ap-big .ap-pair{position:absolute;left:50%;top:0;height:739px;display:flex;gap:64px;transform:translateX(-50%) scale(.985);opacity:0;transition:opacity .6s ease,transform .9s var(--ease-out)}
+.ap-big .ap-pair.on{opacity:1;transform:translateX(-50%) scale(1)}
+.ap-pair figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.ap-pair img{position:static;height:705px;width:auto;border-radius:38px;opacity:1;transform:none;box-shadow:0 20px 50px rgba(20,30,50,.12)}
+.ap-pair figure:last-child{transform:translateY(24px);opacity:0;transition:transform .9s var(--ease-out) .12s,opacity .6s ease .12s}
+.ap-pair.on figure:last-child{transform:none;opacity:1}
+.ap-pair figcaption{font-size:14px;color:#8a8f98;margin-top:14px;letter-spacing:.2px}
 .ap-cap{left:0;top:1228px;width:1920px;text-align:center}
 .ap-cap .t{font-size:26px;font-weight:500;letter-spacing:-.5px;color:#222}
 .ap-cap .d{font-size:24px;letter-spacing:-.5px;color:#3c3c3c;margin-top:8px}
@@ -879,15 +886,22 @@ const AP = [
   { p: 'CLIMATE GLASS — 스마트 창문', src: 'ha_4.jpg', ar: 1.7778, t: '전체 환경 | Climate Overview', d: '실내외 환경 데이터를 실시간으로 확인하고 온도, 채광, 단열 상태를 자동 또는 수동으로 조절하는 화면입니다.' },
   { p: 'CLIMATE GLASS — 스마트 창문', src: 'ha_5.jpg', ar: 1.7778, t: '자동 조절 내역 | Adjustment History', d: '외부 환경 변화에 따른 채광, 단열, 제상 등의 자동 조절 내역과 작동 이유를 확인하는 화면입니다.' },
   { p: 'CLIMATE GLASS — 스마트 창문', src: 'ha_9.jpg', ar: 1.7778, t: '긴급 보호 모드 | Emergency Protection', d: '결빙으로 인한 유리 균열을 감지하고 창문 잠금과 보호 셔터를 자동으로 작동시키며, 긴급 알림을 연동 기기에 전달하는 화면입니다.' },
-  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_6.jpg', ar: 0.46, t: '피부 온도 모니터링 | Skin Temperature', d: '사용자의 피부 온도, 심박수, 수면 데이터를 확인하고 신체 상태에 맞춰 난방과 창문 단열을 자동으로 조절하는 화면입니다.' },
-  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_7.jpg', ar: 0.46, t: '온도 상세 분석 | Temperature Analysis', d: '웨어러블에서 측정한 피부 온도의 변화 추이와 이에 따른 실내 온도 자동 조절 상태를 확인하는 화면입니다.' },
-  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_10.jpg', ar: 0.46, t: '긴급 모드 | Emergency Mode', d: '창문 파손과 같은 위험 상황을 실시간으로 전달하고 보호 시스템의 작동 상태 및 긴급 대응 방법을 안내하는 화면입니다.' },
+  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_6.jpg', src2: 'ha_6b.jpg', ar: 0.46, t: '피부 온도 모니터링 | Skin Temperature', d: '사용자의 피부 온도, 심박수, 수면 데이터를 확인하고 신체 상태에 맞춰 난방과 창문 단열을 자동으로 조절하는 화면입니다.' },
+  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_7.jpg', src2: 'ha_7b.jpg', ar: 0.46, t: '온도 상세 분석 | Temperature Analysis', d: '웨어러블에서 측정한 피부 온도의 변화 추이와 이에 따른 실내 온도 자동 조절 상태를 확인하는 화면입니다.' },
+  { p: 'MOBILE HEALTH — 모바일 건강 관리', src: 'ha_10.jpg', src2: 'ha_10b.jpg', ar: 0.46, t: '긴급 모드 | Emergency Mode', d: '창문 파손과 같은 위험 상황을 실시간으로 전달하고 보호 시스템의 작동 상태 및 긴급 대응 방법을 안내하는 화면입니다.' },
 ];
 const apBig = $('#apBig'), apStrip = $('#apStrip'), apDots = $('#apDots'), apPart = $('#apPart'), apCap = $('#apCap');
 AP.forEach((it, i) => {
   const phone = it.ar < 1;
-  const big = document.createElement('img');
-  big.src = 'assets/' + it.src; big.alt = it.t; big.className = phone ? 'phone' : ''; big.decoding = 'async';
+  let big;
+  if (it.src2) { // 모바일 : 화이트 모드 · 이미지 모드 두 화면을 나란히
+    big = document.createElement('div'); big.className = 'ap-pair';
+    big.innerHTML = `<figure><img src="assets/${it.src}" alt="${it.t} 화이트 모드" decoding="async"><figcaption>White Mode</figcaption></figure>`
+      + `<figure><img src="assets/${it.src2}" alt="${it.t} 이미지 모드" decoding="async"><figcaption>Image Mode</figcaption></figure>`;
+  } else {
+    big = document.createElement('img');
+    big.src = 'assets/' + it.src; big.alt = it.t; big.className = phone ? 'phone' : ''; big.decoding = 'async';
+  }
   apBig.appendChild(big); it.big = big;
   const th = document.createElement('div');
   th.className = 'ap-th' + (phone ? ' phone' : ''); th.style.setProperty('--ar', it.ar);
