@@ -175,22 +175,44 @@ img,video{display:block}
 .anim.in .d1{transition-delay:.12s}.anim.in .d2{transition-delay:.24s}.anim.in .d3{transition-delay:.36s}
 
 /* ---- 12 EMERGENCY RESPONSE ---- */
-#system{background:#000;color:#fff}
+#system{background:#050505;color:#fff}
 #system .sx-sub{color:#9aa3ae}
-.em-img{object-fit:cover;display:block;transition:transform 1.1s var(--ease-out),filter .5s ease}
+.em-glow{position:absolute;left:0;top:0;width:1920px;height:1160px;background:radial-gradient(ellipse 620px 380px at 1070px 610px,rgba(255,70,50,.16),transparent 70%);opacity:0;transition:opacity 1.6s ease .4s;pointer-events:none}
+#system.in .em-glow{opacity:1;animation:emBreath 3.2s ease-in-out 2s infinite}
+@keyframes emBreath{50%{opacity:.55}}
+.em-pill{left:52px;top:110px;height:32px;padding:0 16px 0 14px;border-radius:16px;background:rgba(255,59,48,.14);border:1px solid rgba(255,90,74,.45);color:#ff8a7c;font-size:14px;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.em-pill i{width:8px;height:8px;border-radius:50%;background:#ff4a3a;animation:emBlink 1.1s steps(2,end) infinite}
+@keyframes emBlink{50%{opacity:.15}}
+.em-stat{left:1448px;top:160px;width:420px}
+.em-stat .l{font-size:14px;color:#8a8f98;letter-spacing:.1px}
+.em-stat .n{font:500 120px Orbitron,sans-serif;line-height:1;color:#ff5a4a;margin-top:14px;letter-spacing:-2px}
+.em-stat .n small{font-size:44px;margin-left:8px;letter-spacing:0}
+.em-img{object-fit:cover;display:block;border-radius:10px;transition:transform 1.1s var(--ease-out),filter .5s ease,box-shadow .6s ease}
 .em-img.ph{border-radius:22px}
+.em-img.hot{box-shadow:0 0 0 1px rgba(255,90,74,.55),0 0 50px rgba(255,60,40,.22)}
+#system.in .em-img.hot{animation:emRing 2.4s ease-in-out 1.6s infinite}
+@keyframes emRing{50%{box-shadow:0 0 0 1px rgba(255,90,74,.9),0 0 80px rgba(255,60,40,.38)}}
 #system.in .em-img:hover{transform:translateY(-8px)}
-.em-tx{top:808px}
-.em-tx .sx-sub{margin-top:2px}
-.em-tx .sx-body{color:#c4c4c4;margin-top:22px}
+.em-log{left:1663px;top:420px;width:205px;height:380px;display:flex;flex-direction:column}
+.em-log .hd{font-size:12px;letter-spacing:1.2px;color:#8a8f98;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.em-log .r{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:#e8e8e8;opacity:.15;transition:opacity .6s ease}
+.em-log .r b{font:500 13px Orbitron,sans-serif;color:#ff7a6b;letter-spacing:.3px}
+#system.in .em-log .r{opacity:1}
+#system.in .em-log .r:nth-child(2){transition-delay:.9s}#system.in .em-log .r:nth-child(3){transition-delay:1.5s}
+#system.in .em-log .r:nth-child(4){transition-delay:2.1s}#system.in .em-log .r:nth-child(5){transition-delay:2.7s}
+.em-tx{top:890px}
+.em-tx .k{font-size:14px;color:#ff7a6b;letter-spacing:.2px}
+.em-tx .sx-name{margin-top:10px}
+.em-tx .sx-body{color:#b8bcc4;margin-top:14px}
 .wire{position:absolute;left:0;top:0;overflow:visible}
-.wire line{stroke:rgba(255,255,255,.22);stroke-width:1.5;transition:stroke .5s}
-.wire g.on line{stroke:#9fd3ff}
-.wire circle.nd{fill:#000;stroke:#9fd3ff;stroke-width:1.5}
-.wire circle.nd.hot{fill:#ff7a6b;stroke:#ff7a6b;animation:ndPulse 1.6s ease-in-out infinite}
+.wire line{stroke:rgba(255,255,255,.18);stroke-width:1.5;transition:stroke .5s}
+.wire g line{stroke:rgba(255,90,74,.45)}
+.wire g.on line{stroke:#ff6b5b}
+.wire circle.nd{fill:#050505;stroke:#ff8a7c;stroke-width:1.5}
+.wire circle.nd.hot{fill:#ff5a4a;stroke:#ff5a4a;animation:ndPulse 1.6s ease-in-out infinite}
 @keyframes ndPulse{50%{opacity:.45}}
-.wire circle.pk{fill:#cfeaff}
-.wire text{font:400 14px "Pretendard Variable",Pretendard,sans-serif;fill:#8fa3ba;letter-spacing:-.14px}
+.wire circle.pk{fill:#ffb3a8}
+.wire text{font:400 14px "Pretendard Variable",Pretendard,sans-serif;fill:#a3a8b0;letter-spacing:-.14px}
 
 /* ---- 13 CLIMATE GLASS × WALL OS ---- */
 #glasslink{background:#EBF3F8;color:#000}
@@ -388,7 +410,10 @@ img,video{display:block}
 .dm-v{position:absolute;overflow:hidden}
 .dm-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dm-v video.ct{object-fit:contain}
-.dm-v.soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.dm-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 3.2s var(--ease-out)}
+.dm-s img.ct{object-fit:contain}
+.dm-s img.on{opacity:1;transform:none}
+.dm-v.soft{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .dm-cover{position:absolute;left:0;top:345px;width:560px;height:135px;background:#fff}
 .dm-type{position:absolute;left:40px;top:351px;width:470px}
 .dm-type button{display:flex;align-items:center;width:100%;height:32px;margin-bottom:8px;padding:0 0 0 10.5px;border:0;background:transparent;font:400 20px Inter,Pretendard,sans-serif;color:#000;text-align:left;cursor:pointer;position:relative;transition:color .3s ease}
@@ -611,34 +636,44 @@ img,video{display:block}
 <section class="static" id="window"><img src="assets/window.jpg" width="1919" height="1075" alt="Climate Glass" data-ph="window"></section>
 
 <!-- 12 EMERGENCY RESPONSE : 세 기기가 위험 상황에 함께 대응 -->
-<section id="system" class="frame anim" data-w="1920" data-h="1060">
-  <div class="stage" style="height:1060px">
-    <div class="abs sx-title rv" style="left:52px;top:110px">Emergency Response</div>
-    <div class="abs sx-sub rv d1" style="left:52px;top:215px;width:760px">결빙으로 창문에 균열이 생기는 순간,<br>세 기기가 하나로 연결되어 동시에 대응합니다.</div>
+<section id="system" class="frame anim" data-w="1920" data-h="1160">
+  <div class="stage" style="height:1160px">
+    <div class="em-glow"></div>
+    <div class="abs em-pill rv"><i></i>EMERGENCY MODE · 결빙 경보</div>
+    <div class="abs sx-title rv" style="left:52px;top:160px">Emergency Response</div>
+    <div class="abs sx-sub rv d1" style="left:52px;top:265px;width:760px">결빙으로 창문에 균열이 생기는 순간,<br>세 기기가 하나로 연결되어 동시에 대응합니다.</div>
+    <div class="abs em-stat rv d2"><div class="l">균열 감지부터 긴급 알림까지</div><div class="n">3<small>s</small></div></div>
 
-    <img class="abs em-img rv d1" data-s="L" src="assets/ha_1.jpg" style="left:52px;top:330px;width:640px;height:380px" alt="WALL OS 자동 보호 화면">
-    <img class="abs em-img rv d2" data-s="C" src="assets/ha_9.jpg" style="left:742px;top:330px;width:676px;height:380px" alt="CLIMATE GLASS 긴급 보호 모드 화면">
-    <img class="abs em-img ph rv d3" data-s="R" src="assets/ha_10.jpg" style="left:1468px;top:330px;width:175px;height:380px" alt="MOBILE HEALTH 긴급 모드 화면">
+    <img class="abs em-img rv d1" data-s="L" src="assets/em_wall.jpg" style="left:52px;top:420px;width:640px;height:380px" alt="WALL OS 자동 보호 화면">
+    <img class="abs em-img hot rv d2" data-s="C" src="assets/ha_9.jpg" style="left:732px;top:420px;width:676px;height:380px" alt="CLIMATE GLASS 긴급 보호 모드 화면">
+    <img class="abs em-img ph rv d3" data-s="R" src="assets/ha_10.jpg" style="left:1448px;top:420px;width:175px;height:380px" alt="MOBILE HEALTH 긴급 모드 화면">
+    <div class="abs em-log rv d3">
+      <div class="hd">RESPONSE LOG</div>
+      <div class="r"><b>14:32:00</b>유리 균열 감지</div>
+      <div class="r"><b>14:32:01</b>창문 잠금 · 셔터 작동</div>
+      <div class="r"><b>14:32:02</b>월패드 자동 보호</div>
+      <div class="r"><b>14:32:03</b>휴대폰 긴급 알림</div>
+    </div>
 
-    <svg class="wire rv d2" width="1920" height="1060" viewBox="0 0 1920 1060">
-      <line class="base" x1="52" y1="764" x2="1868" y2="764"/>
-      <g id="segL"><line x1="372" y1="764" x2="1080" y2="764"/>
-        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;372" dur="2.2s" repeatCount="indefinite"/></circle>
-        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;372" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle></g>
-      <g id="segR"><line x1="1080" y1="764" x2="1555" y2="764"/>
-        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;1555" dur="2.2s" repeatCount="indefinite"/></circle>
-        <circle class="pk" r="3.5" cy="764"><animate attributeName="cx" values="1080;1555" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle></g>
-      <text x="726" y="748" text-anchor="middle">← 잠금 · 셔터 · 제상 제어</text>
-      <text x="1318" y="748" text-anchor="middle">긴급 알림 · 대응 안내 →</text>
-      <circle class="nd" cx="372" cy="764" r="6"/><circle class="nd hot" cx="1080" cy="764" r="7"/><circle class="nd" cx="1555" cy="764" r="6"/>
+    <svg class="wire rv d2" width="1920" height="1160" viewBox="0 0 1920 1160">
+      <line class="base" x1="52" y1="850" x2="1868" y2="850"/>
+      <g id="segL"><line x1="372" y1="850" x2="1070" y2="850"/>
+        <circle class="pk" r="3.5" cy="850"><animate attributeName="cx" values="1070;372" dur="2s" repeatCount="indefinite"/></circle>
+        <circle class="pk" r="3.5" cy="850"><animate attributeName="cx" values="1070;372" dur="2s" begin="1s" repeatCount="indefinite"/></circle></g>
+      <g id="segR"><line x1="1070" y1="850" x2="1535" y2="850"/>
+        <circle class="pk" r="3.5" cy="850"><animate attributeName="cx" values="1070;1535" dur="2s" repeatCount="indefinite"/></circle>
+        <circle class="pk" r="3.5" cy="850"><animate attributeName="cx" values="1070;1535" dur="2s" begin="1s" repeatCount="indefinite"/></circle></g>
+      <text x="721" y="836" text-anchor="middle">← 잠금 · 셔터 · 제상 제어</text>
+      <text x="1302" y="836" text-anchor="middle">긴급 알림 · 대응 안내 →</text>
+      <circle class="nd" cx="372" cy="850" r="6"/><circle class="nd hot" cx="1070" cy="850" r="7"/><circle class="nd" cx="1535" cy="850" r="6"/>
     </svg>
 
-    <div class="abs em-tx rv d1" style="left:52px;width:600px"><div class="sx-name">WALL OS</div><div class="sx-sub">자동 보호 모드</div>
+    <div class="abs em-tx rv d1" style="left:52px;width:640px"><div class="k">01 · WALL OS</div><div class="sx-name">자동 보호 모드</div>
       <div class="sx-body">창문 잠금, 단열 강화, 제상을 한 번에 실행하고<br>집 전체의 보호 상태를 한 화면에서 보여줍니다.</div></div>
-    <div class="abs em-tx rv d2" style="left:742px;width:640px"><div class="sx-name">CLIMATE GLASS</div><div class="sx-sub">긴급 보호 모드</div>
-      <div class="sx-body">결빙으로 인한 유리 균열을 감지하면 창문을 잠그고<br>보호 셔터를 내리며, 월패드와 휴대폰에 즉시 알립니다.</div></div>
-    <div class="abs em-tx rv d3" style="left:1468px;width:400px"><div class="sx-name">MOBILE HEALTH</div><div class="sx-sub">긴급 모드</div>
-      <div class="sx-body">창문에서 떨어지라는 대응 방법과<br>보호 셔터 작동 상태를 안내하고,<br>관리실 긴급 호출을 연결합니다.</div></div>
+    <div class="abs em-tx rv d2" style="left:732px;width:676px"><div class="k">02 · CLIMATE GLASS</div><div class="sx-name">긴급 보호 모드</div>
+      <div class="sx-body">유리 균열을 감지하면 창문을 잠그고 보호 셔터를 내리며,<br>월패드와 휴대폰에 즉시 알립니다.</div></div>
+    <div class="abs em-tx rv d3" style="left:1448px;width:420px"><div class="k">03 · MOBILE HEALTH</div><div class="sx-name">긴급 모드</div>
+      <div class="sx-body">창문에서 떨어지라는 대응 방법과 셔터 상태를<br>안내하고, 관리실 긴급 호출을 연결합니다.</div></div>
   </div>
 </section>
 
@@ -705,9 +740,9 @@ img,video{display:block}
     <div class="dm-l on" data-k="wall"><img src="assets/demo_wall.jpg" alt="WALL OS 구동 화면">
       <div class="dm-v" style="left:507.5px;top:734px;width:907.5px;height:538px;border-radius:12px"><video src="assets/wall_demo.mp4" poster="assets/wall_demo_poster.jpg" muted loop playsinline preload="auto"></video></div></div>
     <div class="dm-l" data-k="glass"><img src="assets/demo_glass.jpg" alt="CLIMATE GLASS 구동 화면" loading="lazy">
-      <div class="dm-v soft" style="left:513.5px;top:964.5px;width:259px;height:145.5px"><video src="assets/glass_demo.mp4" poster="assets/glass_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div></div>
+      <div class="dm-v soft dm-s" style="left:513.5px;top:964.5px;width:259px;height:145.5px"><img src="assets/dm_g1.jpg" alt="" class="on" loading="lazy"><img src="assets/dm_g2.jpg" alt="" loading="lazy"><img src="assets/dm_g3.jpg" alt="" loading="lazy"><img src="assets/dm_g4.jpg" alt="" loading="lazy"></div></div>
     <div class="dm-l" data-k="mobile"><img src="assets/demo_mobile.jpg" alt="MOBILE HEALTH 구동 화면" loading="lazy">
-      <div class="dm-v" style="left:842px;top:766px;width:238px;height:494.5px;border-radius:30px;background:#F5F5F7"><video src="assets/mobile_demo.mp4" poster="assets/mobile_demo_poster.jpg" muted loop playsinline preload="metadata"></video></div></div>
+      <div class="dm-v dm-s" style="left:842px;top:766px;width:238px;height:494.5px;border-radius:30px;background:#F5F6F8"><img class="ct on" src="assets/dm_m1.jpg" alt="" loading="lazy"><img class="ct" src="assets/dm_m2.jpg" alt="" loading="lazy"><img class="ct" src="assets/dm_m3.jpg" alt="" loading="lazy"></div></div>
     <div class="dm-cover"></div>
     <div class="dm-type" id="dmType">
       <button class="on" data-k="wall">WALL OS</button>
@@ -1183,20 +1218,30 @@ $$('.static img[data-ph], .lay[data-ph]').forEach(img => {
 fit(); onScroll();
 window.addEventListener('resize', () => { fit(); onScroll(); });
 window.addEventListener('scroll', onScroll, { passive: true });
-/* ---------- DEMO : TYPE 선택 → 기기별 구동 영상 ---------- */
+/* ---------- DEMO : TYPE 선택 → 월패드는 영상, 창문·모바일은 화면 이미지가 영상처럼 넘어감 ---------- */
 (() => {
   const sec = $('#demo'); if (!sec) return;
-  let cur = 'wall', vis = false;
-  const vids = k => $$(`.dm-l[data-k="${k}"] video`, sec);
+  let cur = 'wall', vis = false, timer = null, si = 0;
+  const layer = k => $(`.dm-l[data-k="${k}"]`, sec);
+  function stopAll() { clearInterval(timer); $$('video', sec).forEach(v => v.pause()); }
+  function start(k) {
+    stopAll(); if (!vis) return;
+    const L = layer(k), v = $('video', L), imgs = $$('.dm-s img', L);
+    if (v) { v.play().catch(() => {}); return; }
+    timer = setInterval(() => { si = (si + 1) % imgs.length; imgs.forEach((im, i) => im.classList.toggle('on', i === si)); }, 2600);
+  }
   function show(k) {
+    if (k !== cur) {
+      const L = layer(k), v = $('video', L);
+      if (v) v.currentTime = 0;
+      si = 0; $$('.dm-s img', L).forEach((im, i) => im.classList.toggle('on', i === 0));
+    }
     $$('.dm-l', sec).forEach(l => l.classList.toggle('on', l.dataset.k === k));
     $$('#dmType button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
-    $$('video', sec).forEach(v => { if (!vids(k).includes(v)) v.pause(); });
-    if (k !== cur) vids(k).forEach(v => { v.currentTime = 0; });
-    cur = k; if (vis) vids(k).forEach(v => v.play().catch(() => {}));
+    cur = k; start(k);
   }
   $$('#dmType button').forEach(b => { b.addEventListener('click', () => show(b.dataset.k)); b.addEventListener('mouseenter', () => show(b.dataset.k)); });
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? show(cur) : $$('video', sec).forEach(v => v.pause()); }, { threshold: .15 }).observe(sec);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? start(cur) : stopAll(); }, { threshold: .15 }).observe(sec);
 })();
 requestAnimationFrame(loop);
 })();
