@@ -355,10 +355,9 @@ img,video{display:block}
 .nav span.on{background:#fff;color:#1F325C}
 
 /* cards */
-.ui-cards{position:absolute;left:460px;top:1690px;width:1408px;height:554px;overflow:hidden}
-.uc-h{position:absolute;border-radius:12px;border:1.5px dashed rgba(159,211,255,0);background:rgba(120,190,255,0);transition:border-color .45s ease,background .45s ease,box-shadow .45s ease;cursor:default}
-.uc-h.on{border-color:#fff;background:rgba(120,190,255,.14);box-shadow:0 0 0 9999px rgba(10,20,40,.32)}
-#ucCaps .ui-cap{cursor:default}#ucCaps.f .ui-cap.in{opacity:.35}#ucCaps.f .ui-cap.in.on{opacity:1}
+.ui-cards{position:absolute;left:460px;top:1690px;width:1408px;height:547px;background:#EBF3F8}
+.ui-cards .uc{position:absolute;border-radius:12px;display:block;transition:transform .7s var(--ease-out),box-shadow .7s ease}
+.ui-cards .uc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(31,50,92,.22)}
 .ui-cards>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s var(--ease-out)}
 .ui-cards.in>img{transform:none}
 .gl{position:absolute;border-radius:16px;transition:transform .7s var(--ease-out),box-shadow .7s ease}
@@ -604,11 +603,8 @@ img,video{display:block}
     </div>
 
     <div class="ui-lb ux" style="top:1690px"><div class="no">04</div><div class="sx-name">Cards</div><div class="sx-body">눈 덮인 바깥 풍경 위에 놓이는 화면이라,<br>정보의 무게에 따라 밀도가 다른 카드를<br>씁니다. 배너와 토스트는 지금 집이<br>자동으로 대응 중인 상황을 알려줍니다.</div></div>
-    <div class="ui-cards ux" id="uiCards">
-      <img src="assets/ui_cards.jpg" alt="WALL OS 전체 환경 화면의 카드 구성">
-      <div class="uc-h" data-k="toast" style="left:448px;top:19px;width:250px;height:84px"></div><div class="uc-h" data-k="ban" style="left:10px;top:141px;width:1391px;height:66px"></div><div class="uc-h" data-k="lt" style="left:10px;top:225px;width:408px;height:327px"></div><div class="uc-h" data-k="gs" style="left:437px;top:225px;width:964px;height:327px"></div>
-    </div>
-    <div id="ucCaps" style="position:absolute;left:0;top:0"><div class="ui-cap uc-c ux" data-k="toast" style="left:470px;top:2262px"><b>Toast</b>진행 중인 자동 동작</div><div class="ui-cap uc-c ux" data-k="ban" style="left:820px;top:2262px"><b>Status Banner</b>자동 보호 상태 요약</div><div class="ui-cap uc-c ux" data-k="lt" style="left:1170px;top:2262px"><b>Light Card</b>핵심 수치</div><div class="ui-cap uc-c ux" data-k="gs" style="left:1520px;top:2262px"><b>Glass Card</b>제어 · 데이터 묶음</div></div>
+    <div class="ui-cards ux" id="uiCards"><img class="uc" src="assets/uc_toast.jpg" alt="진행 중 토스트" style="left:24px;top:24px;width:243.8px;height:83.3px"><img class="uc" src="assets/uc_ban.jpg" alt="자동 보호 상태 배너" style="left:24px;top:123.3px;width:1360px;height:64.7px"><img class="uc" src="assets/uc_lt.jpg" alt="실내 환경 카드" style="left:24px;top:204px;width:399.4px;height:319.1px"><img class="uc" src="assets/uc_gs.jpg" alt="난방 · 에너지 · 바람 카드" style="left:441.6px;top:204px;width:942.4px;height:319.1px"></div>
+    <div class="ui-cap ux" style="left:484px;top:2255px"><b>Toast</b>진행 중인 자동 동작</div><div class="ui-cap ux" style="left:828px;top:2255px"><b>Status Banner</b>자동 보호 상태 요약</div><div class="ui-cap ux" style="left:1172px;top:2255px"><b>Light Card</b>핵심 수치</div><div class="ui-cap ux" style="left:1516px;top:2255px"><b>Glass Card</b>제어 · 데이터 묶음</div>
 
     <div class="ui-lb ux" style="top:2380px"><div class="no">05</div><div class="sx-name">Graphs</div><div class="sx-body">숫자는 Orbitron, 흐름은 한 가지<br>네이비 선으로 단순하게 보여줍니다.</div></div>
     <div class="ui-gr ux" id="uiGr">
@@ -1096,12 +1092,6 @@ $$('#ugSvg .rg, #ugLg .it').forEach(n => {
 });
 new IntersectionObserver(e => { ugVis = e[0].isIntersecting; if (!ugVis) ugSet(null); }, { threshold: .5 }).observe($('#ugWrap .ug-img'));
 setInterval(() => { if (!ugVis || ugHover) return; ugI = (ugI + 1) % 5; ugSet(ugKeys[ugI] || null); }, 1600);
-// 카드 영역 : 호버·자동 순환으로 하나씩 강조
-const ucKeys = ['toast', 'ban', 'lt', 'gs']; let ucI = -1, ucHover = false, ucVis = false;
-function ucSet(k) { $('#ucCaps').classList.toggle('f', !!k); $$('#uiCards .uc-h, #ucCaps .ui-cap').forEach(n => n.classList.toggle('on', n.dataset.k === k)); }
-$$('#uiCards .uc-h, #ucCaps .ui-cap').forEach(n => { n.addEventListener('mouseenter', () => { ucHover = true; ucSet(n.dataset.k); }); n.addEventListener('mouseleave', () => { ucHover = false; ucSet(null); }); });
-new IntersectionObserver(e => { ucVis = e[0].isIntersecting; if (!ucVis) ucSet(null); }, { threshold: .5 }).observe($('#uiCards'));
-setInterval(() => { if (!ucVis || ucHover) return; ucI = (ucI + 1) % 5; ucSet(ucKeys[ucI] || null); }, 1700);
 // 세그먼트 탭
 const seg = $('#uiSeg'), segI = $('i', seg);
 $$('span', seg).forEach((sp, i) => sp.addEventListener('click', () => {
