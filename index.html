@@ -406,9 +406,7 @@ img,video{display:block}
 .gc .needle{transform-box:view-box;transform-origin:140px 132px;transition:transform 1.8s var(--ease-out) .3s}
 
 /* ---- CLOSING ---- */
-#closing{background:#000;color:#fff}
-#closing video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#closing .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(3,10,30,.25),rgba(3,10,30,.7))}
+#closing{background:#04102a}
 .cl-main{position:absolute;left:0;top:457px;width:1920px;text-align:center}
 .cl-main .lb{font-size:20px;color:#d8d8d8;letter-spacing:-.2px}
 .cl-main .lg{font-family:Orbitron,sans-serif;font-weight:600;font-size:110px;letter-spacing:-1.1px;line-height:1.51;text-transform:uppercase;margin-top:0}
@@ -782,15 +780,7 @@ img,video{display:block}
 </section>
 
 <!-- 16 CLOSING : 처음 영상으로 다시 -->
-<section id="closing" class="frame anim" data-w="1920" data-h="1080">
-  <video src="assets/hero.mp4" poster="assets/hero_poster.jpg" muted loop playsinline preload="none"></video>
-  <div class="shade"></div>
-  <div class="stage" style="height:1080px">
-    <div class="cl-main">
-      <div class="lg rv">POLAmorph</div>
-    </div>
-  </div>
-</section>
+<section class="static" id="closing"><img src="assets/closing.jpg" width="1920" height="1080" alt="POLAMORPH — Adaptive Living System · Smart Home GUI Concept"></section>
 
 <section class="static"><img src="assets/footer.jpg" width="1920" height="475" alt="POLAmorph — STUD. 22561079 이주빈 / PROF 김도현 교수님" data-ph="footer"></section>
 
@@ -1081,7 +1071,7 @@ $$('#system .em-img').forEach(c => {
 const anIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .25 });
 [sysSec, $('#outro')].forEach(s => anIO.observe(s));
 /* ---------- WHY · CLOSING 등장 ---------- */
-[$('#why'), $('#closing')].forEach(s => anIO.observe(s));
+[$('#why')].forEach(s => anIO.observe(s));
 const whyIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; whyIO.disconnect();
   $$('#why [data-cnt]').forEach((el, i) => {
@@ -1093,8 +1083,6 @@ const whyIO = new IntersectionObserver(es => es.forEach(e => {
   });
 }), { threshold: .35 });
 whyIO.observe($('#why .wy-cols'));
-const clVid = $('#closing video');
-new IntersectionObserver(e => { e[0].isIntersecting ? clVid.play().catch(() => {}) : clVid.pause(); }, { threshold: .1 }).observe($('#closing'));
 
 /* ---------- UI COMPONENTS ---------- */
 const uxIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); uxIO.unobserve(e.target); } }), { threshold: .2 });
