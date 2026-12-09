@@ -28,7 +28,8 @@ img,video{display:block}
 .ph.dark{background:repeating-linear-gradient(45deg,#1a1d22 0 14px,#22262c 14px 28px);color:#6c7685}
 
 /* ---------- 정적 섹션 (피그마 프레임 이미지 그대로) ---------- */
-.static img{width:100%;height:auto}
+.static img{width:100%;height:auto;display:block}
+.static{display:block;margin:0}
 
 .reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
@@ -134,7 +135,7 @@ img,video{display:block}
 .reel span{display:block;height:90px;line-height:90px;text-align:center}
 
 /* 창문 목업 패럴럭스 */
-#window{overflow:hidden}
+#window{overflow:hidden;background:#2b3442}
 #window img{width:100%;height:auto;transform:scale(1.12);will-change:transform}
 
 /* ---------- 10 HOME APPLIANCE (화면 설명: 큰 화면 + 썸네일 바) ---------- */
@@ -917,7 +918,7 @@ function onScroll() {
   // window parallax
   const win = $('#window img, #window .ph'), wr = win.parentElement.getBoundingClientRect();
   const wp = clamp((vh - wr.top) / (vh + wr.height), 0, 1);
-  win.style.transform = `scale(${1.12 - wp * .12}) translateY(${(0.5 - wp) * 40}px)`;
+  win.style.transform = `scale(${1.12 - wp * .06}) translateY(${(0.5 - wp) * 30}px)`;
   updateHome();
   updateOverview();
 }
